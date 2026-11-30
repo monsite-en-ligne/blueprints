@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blueprint Stratégique — AMODEA Conciergerie Privée</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bleu-marine: #1B2A4A;
+    --dore: #C9A84C;
+    --beige: #F5EFE0;
+    --vert-doux: #4A6741;
+    --blanc-casse: #FDFAF5;
+    --texte: #2C2C2C;
+    --texte-leger: #6B6B6B;
+    --ombre: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--texte);
+    background: var(--blanc-casse);
+  }
+
+  /* ── COUVERTURE ── */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #0D1B30 0%, #1B2A4A 45%, #2A3F60 75%, #1a2e1a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,103,65,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-ornement {
+    width: 56px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--dore), transparent);
+    margin: 0 auto 32px;
+    border-radius: 2px;
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 68px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .cover h1 span {
+    color: var(--dore);
+  }
+
+  .cover-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: rgba(255,255,255,0.65);
+    font-style: italic;
+    margin-bottom: 48px;
+    letter-spacing: 0.5px;
+  }
+
+  .cover-ornement-bottom {
+    width: 56px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--dore));
+    margin: 0 auto 36px;
+    border-radius: 2px;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cover-meta-item {
+    text-align: center;
+  }
+
+  .cover-meta-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.4);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .cover-meta-value {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+
+  .cover-meta-sep {
+    width: 1px;
+    height: 32px;
+    background: rgba(255,255,255,0.15);
+  }
+
+  .cover-badge {
+    margin-top: 56px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--dore);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 80px 60px;
+  }
+
+  section:nth-child(even) {
+    background: #fff;
+  }
+
+  section:nth-child(odd) {
+    background: var(--blanc-casse);
+  }
+
+  .section-badge {
+    display: inline-block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--dore);
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 100px;
+    padding: 5px 14px;
+    margin-bottom: 14px;
+  }
+
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    color: rgba(201,168,76,0.4);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--bleu-marine);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .section-desc {
+    color: var(--texte-leger);
+    font-size: 15px;
+    margin-bottom: 44px;
+    max-width: 540px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: var(--ombre);
+    padding: 28px;
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--bleu-marine);
+    margin-bottom: 10px;
+  }
+
+  .card p, .card li {
+    font-size: 14px;
+    color: var(--texte-leger);
+    line-height: 1.75;
+  }
+
+  .card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .card ul li::before {
+    content: '→';
+    color: var(--dore);
+    font-weight: 600;
+    margin-right: 8px;
+  }
+
+  /* ── GRILLES ── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  /* ── PROMESSE ── */
+  .promesse-block {
+    background: linear-gradient(135deg, var(--bleu-marine) 0%, #2A3F60 100%);
+    border-radius: 18px;
+    padding: 44px 48px;
+    margin-bottom: 44px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .promesse-block::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 180px;
+    color: rgba(201,168,76,0.08);
+    position: absolute;
+    top: -20px;
+    left: 24px;
+    line-height: 1;
+  }
+
+  .promesse-block p {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #fff;
+    font-style: italic;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+  }
+
+  .promesse-block p span {
+    color: var(--dore);
+  }
+
+  /* ── TON EDITORIAL ── */
+  .ton-block {
+    background: rgba(201,168,76,0.06);
+    border-left: 3px solid var(--dore);
+    border-radius: 0 10px 10px 0;
+    padding: 20px 24px;
+    margin-top: 32px;
+  }
+
+  .ton-block p {
+    font-size: 14px;
+    color: var(--texte);
+    font-style: italic;
+  }
+
+  .ton-tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .ton-tag {
+    background: var(--bleu-marine);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 100px;
+  }
+
+  /* ── TUNNEL ── */
+  .tunnel-steps {
+    display: flex;
+    gap: 0;
+    position: relative;
+  }
+
+  .tunnel-step {
+    flex: 1;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: var(--ombre);
+    padding: 28px;
+    position: relative;
+  }
+
+  .tunnel-step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--dore);
+    font-size: 20px;
+    font-weight: 700;
+    z-index: 2;
+  }
+
+  .tunnel-steps {
+    gap: 36px;
+  }
+
+  .tunnel-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--bleu-marine);
+    color: var(--dore);
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .tunnel-step h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--bleu-marine);
+    margin-bottom: 10px;
+  }
+
+  .tunnel-step p, .tunnel-step li {
+    font-size: 13px;
+    color: var(--texte-leger);
+    line-height: 1.65;
+  }
+
+  .tunnel-step ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .tunnel-step ul li::before {
+    content: '→';
+    color: var(--dore);
+    font-weight: 600;
+    margin-right: 6px;
+  }
+
+  /* ── TABLEAU ── */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 14px;
+    box-shadow: var(--ombre);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    font-size: 14px;
+  }
+
+  thead tr {
+    background: var(--bleu-marine);
+  }
+
+  thead th {
+    padding: 14px 18px;
+    text-align: left;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    transition: background 0.15s;
+  }
+
+  tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  tbody tr:hover {
+    background: rgba(201,168,76,0.03);
+  }
+
+  tbody td {
+    padding: 14px 18px;
+    color: var(--texte);
+    vertical-align: top;
+  }
+
+  .badge-seo {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  .badge-fort { background: rgba(74,103,65,0.12); color: #3a5a30; }
+  .badge-moyen { background: rgba(201,168,76,0.15); color: #9a7120; }
+  .badge-faible { background: rgba(107,107,107,0.1); color: #555; }
+
+  .badge-prio { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 100px; }
+  .badge-prio-1 { background: rgba(74,103,65,0.12); color: #3a5a30; }
+  .badge-prio-2 { background: rgba(201,168,76,0.15); color: #9a7120; }
+  .badge-prio-3 { background: rgba(107,107,107,0.1); color: #555; }
+
+  /* ── COCON ── */
+  .cluster-block {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: var(--ombre);
+    padding: 28px;
+  }
+
+  .cluster-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--bleu-marine);
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cluster-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-1 { background: var(--dore); }
+  .dot-2 { background: var(--vert-doux); }
+  .dot-3 { background: var(--bleu-marine); }
+
+  .cluster-block ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cluster-block ul li {
+    font-size: 13px;
+    color: var(--texte-leger);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cluster-block ul li::before {
+    content: '→';
+    color: var(--dore);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .maillage-block {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: var(--ombre);
+    padding: 28px;
+    margin-top: 24px;
+  }
+
+  .maillage-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--bleu-marine);
+    margin-bottom: 16px;
+  }
+
+  .maillage-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    font-size: 13px;
+  }
+
+  .maillage-row:last-child { border-bottom: none; }
+
+  .maillage-source {
+    background: var(--bleu-marine);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .maillage-arrow {
+    color: var(--dore);
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .maillage-dest {
+    background: rgba(201,168,76,0.1);
+    color: var(--bleu-marine);
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* ── LEVIERS ── */
+  .levier-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(27,42,74,0.07);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    font-size: 18px;
+  }
+
+  /* ── PALETTE ── */
+  .palette-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 44px;
+  }
+
+  .color-swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 90px;
+  }
+
+  .color-box {
+    width: 80px;
+    height: 80px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  }
+
+  .color-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--texte);
+    text-align: center;
+  }
+
+  .color-hex {
+    font-size: 11px;
+    color: var(--texte-leger);
+    text-align: center;
+  }
+
+  /* ── OBJECTIFS ── */
+  .obj-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 640px;
+  }
+
+  .obj-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: var(--ombre);
+    padding: 16px 20px;
+  }
+
+  .obj-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    background: var(--dore);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .obj-text strong {
+    display: block;
+    font-size: 14px;
+    color: var(--bleu-marine);
+    font-weight: 600;
+  }
+
+  .obj-text span {
+    font-size: 13px;
+    color: var(--texte-leger);
+  }
+
+  /* ── VISUEL ── */
+  .visuel-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: var(--ombre);
+    padding: 28px;
+  }
+
+  .visuel-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--bleu-marine);
+    margin-bottom: 12px;
+  }
+
+  .visuel-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .visuel-card ul li {
+    font-size: 14px;
+    color: var(--texte-leger);
+    padding: 5px 0;
+  }
+
+  .visuel-card ul li::before {
+    content: '→';
+    color: var(--dore);
+    font-weight: 600;
+    margin-right: 8px;
+  }
+
+  /* ── BLOG ── */
+  .blog-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: rgba(201,168,76,0.18);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .blog-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--bleu-marine);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .blog-card p {
+    font-size: 13px;
+    color: var(--texte-leger);
+    line-height: 1.6;
+  }
+
+  .blog-tag {
+    display: inline-block;
+    background: rgba(27,42,74,0.07);
+    color: var(--bleu-marine);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 10px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bleu-marine);
+    padding: 36px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  footer .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  footer .footer-brand span {
+    color: var(--dore);
+  }
+
+  footer .footer-info {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    text-align: right;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .cover { min-height: auto; padding: 60px 40px; }
+    section { page-break-inside: avoid; }
+    .tunnel-steps { flex-direction: column; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    section { padding: 48px 24px; }
+
+    .cover h1 { font-size: 38px; }
+    .cover-sub { font-size: 16px; }
+    .cover-meta { gap: 16px; }
+    .cover-meta-sep { display: none; }
+
+    h2.section-title { font-size: 26px; }
+
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+
+    .tunnel-steps { flex-direction: column; gap: 20px; }
+    .tunnel-step::after { display: none !important; }
+
+    .promesse-block { padding: 28px 24px; }
+    .promesse-block p { font-size: 17px; }
+    .promesse-block::before { font-size: 100px; }
+
+    .maillage-row { gap: 6px; }
+    .maillage-source, .maillage-dest { font-size: 11px; padding: 4px 10px; }
+
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    footer { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+    footer .footer-info { text-align: left; }
+
+    .palette-grid { gap: 14px; }
+    .color-swatch { width: 76px; }
+    .color-box { width: 70px; height: 70px; }
+
+    .obj-item { flex-direction: column; gap: 8px; }
+
+    .cover-badge { margin-top: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     COUVERTURE
+══════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-ornement"></div>
+  <h1>AMODEA<br><span>Conciergerie Privée</span></h1>
+  <p class="cover-sub">Blueprint Stratégique — Site Web</p>
+  <div class="cover-ornement-bottom"></div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Cliente</span>
+      <span class="cover-meta-value">Sandra Luzi</span>
+    </div>
+    <div class="cover-meta-sep"></div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Secteur</span>
+      <span class="cover-meta-value">Conciergerie location courte durée</span>
+    </div>
+    <div class="cover-meta-sep"></div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Zone</span>
+      <span class="cover-meta-value">Ajaccio & alentours, Corse</span>
+    </div>
+  </div>
+  <div class="cover-badge">Document confidentiel — AR Digital</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     01 — POSITIONNEMENT
+══════════════════════════════════════════════ -->
+<section id="bp-section-01">
+  <span class="section-num">01</span>
+  <h2 class="section-title">Positionnement</h2>
+  <p class="section-desc">L'identité stratégique d'AMODEA Conciergerie Privée — ce qui vous rend unique et mémorable.</p>
+
+  <div class="promesse-block">
+    <p>À Ajaccio et en Corse, AMODEA prend soin de votre logement <span>comme de son propre foyer</span> — avec l'exigence d'une propriétaire, la douceur d'une Corse de cœur, et la transparence d'une femme de parole.</p>
+  </div>
+
+  <div style="margin-bottom: 44px;">
+    <div class="ton-block">
+      <strong style="font-size: 13px; color: var(--bleu-marine); letter-spacing: 1px; text-transform: uppercase;">Ligne directrice</strong>
+      <p style="margin-top: 8px;">Conciergerie humaine et enracinée : une seule interlocutrice, zéro intermédiaire, une relation de confiance bâtie sur la transparence totale et la fierté d'appartenir à l'île.</p>
+    </div>
+    <div class="ton-block" style="margin-top: 16px;">
+      <strong style="font-size: 13px; color: var(--bleu-marine); letter-spacing: 1px; text-transform: uppercase;">Ton éditorial</strong>
+      <div class="ton-tags">
+        <span class="ton-tag">Chaleureux</span>
+        <span class="ton-tag">Rassurant</span>
+        <span class="ton-tag">Ancré</span>
+      </div>
+      <p style="margin-top: 12px;">Un ton proche et sincère, qui parle à des propriétaires inquiets de confier leur bien — sans jargon technique, avec des mots simples et une émotion réelle. L'île de Beauté en toile de fond, la bienveillance en fil rouge.</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>🏠 Propriétaire-conciergère</h3>
+      <p>Sandra est elle-même propriétaire. Elle connaît l'inquiétude de confier son bien. Ce vécu authentique crée une empathie immédiate et renforce la crédibilité de son accompagnement.</p>
+    </div>
+    <div class="card">
+      <h3>💎 Transparence financière totale</h3>
+      <p>Aucune marge sur le ménage, la blanchisserie ou les achats. Justificatifs à l'appui. Un modèle économique honnête et rare dans le secteur — un argument de réassurance puissant.</p>
+    </div>
+    <div class="card">
+      <h3>🌿 Ancrage corse et humain</h3>
+      <p>Née à Ajaccio, Sandra incarne l'île de Beauté. Son nom même — Amodéa, "ma déesse" en corse — est une déclaration d'identité. Elle partage un territoire qu'elle aime profondément.</p>
+    </div>
+    <div class="card">
+      <h3>🤝 Interlocutrice unique, toujours disponible</h3>
+      <p>Une seule personne, un seul numéro, une seule relation. Pas de rotation de personnel, pas de sous-traitance opaque. La proximité comme promesse contractuelle.</p>
+    </div>
+    <div class="card">
+      <h3>📋 Entrée en matière sans risque</h3>
+      <p>Estimation gratuite, appel découverte, audit logement offert. Forfait de démarrage clair, commission uniquement sur les nuitées réalisées. Le propriétaire ne prend aucun risque financier pour tester la collaboration.</p>
+    </div>
+    <div class="card">
+      <h3>🌟 Offre de lancement exclusive</h3>
+      <p>Pour les 2 premiers propriétaires : trois parures de lit complètes offertes. Un geste concret qui démontre l'engagement de Sandra bien avant la première réservation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     02 — CLIENT CIBLE
+══════════════════════════════════════════════ -->
+<section id="bp-section-02">
+  <span class="section-num">02</span>
+  <h2 class="section-title">Client Cible</h2>
+  <p class="section-desc">Portrait précis du propriétaire idéal d'AMODEA — pour écrire chaque mot du site en s'adressant directement à lui.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Profil type</h3>
+      <ul>
+        <li>Propriétaire corse ou résident à Ajaccio, 35–65 ans</li>
+        <li>Résidence secondaire, appartement ou villa à valoriser</li>
+        <li>Actif ou retraité, peu disponible pour gérer la location</li>
+        <li>Première expérience Airbnb décevante, ou hésitant à se lancer</li>
+        <li>Sensible aux valeurs humaines, méfiant envers les grosses structures</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Motivations principales</h3>
+      <ul>
+        <li>Générer des revenus complémentaires sans effort quotidien</li>
+        <li>Confier son bien à quelqu'un de confiance, pas à une enseigne froide</li>
+        <li>Être tenu informé sans être sollicité pour chaque détail</li>
+        <li>Trouver une solution clé-en-main depuis la mise en ligne jusqu'à l'accueil</li>
+        <li>Préserver la qualité et l'état de son logement</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Freins & objections</h3>
+      <ul>
+        <li>"Et si mon logement est abîmé par des voyageurs ?"</li>
+        <li>"Les frais vont manger toute ma marge"</li>
+        <li>"Je ne saurai pas ce qui se passe chez moi"</li>
+        <li>"Les grandes conciergeries ne me voient pas, je suis un dossier parmi d'autres"</li>
+        <li>"Je ne sais pas si mon logement est prêt pour la location"</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Critères de décision</h3>
+      <ul>
+        <li>Confiance envers l'interlocutrice (parcours, vécu, valeurs)</li>
+        <li>Clarté et honnêteté de la grille tarifaire</li>
+        <li>Réactivité et disponibilité perçues</li>
+        <li>Témoignages de propriétaires locaux satisfaits</li>
+        <li>Facilité d'entrée : sans engagement long terme ni investissement risqué</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     03 — OBJECTIFS DU SITE
+══════════════════════════════════════════════ -->
+<section id="bp-section-03">
+  <span class="section-num">03</span>
+  <h2 class="section-title">Objectifs du Site</h2>
+  <p class="section-desc">Ce que le site doit accomplir, dans l'ordre de priorité stratégique.</p>
+
+  <ul class="obj-list">
+    <li class="obj-item">
+      <div class="obj-num">1</div>
+      <div class="obj-text">
+        <strong>Génération de leads propriétaires</strong>
+        <span>Capturer les coordonnées de propriétaires intéressés via l'estimation gratuite, le formulaire de contact et l'appel découverte.</span>
+      </div>
+    </li>
+    <li class="obj-item">
+      <div class="obj-num">2</div>
+      <div class="obj-text">
+        <strong>Réassurance et crédibilité</strong>
+        <span>Convaincre un propriétaire méfiant que Sandra est digne de confiance grâce au storytelling, à la transparence tarifaire et aux preuves sociales.</span>
+      </div>
+    </li>
+    <li class="obj-item">
+      <div class="obj-num">3</div>
+      <div class="obj-text">
+        <strong>Prise de rendez-vous (appel découverte & audit)</strong>
+        <span>Permettre au visiteur de réserver facilement un créneau d'appel ou de visite directement depuis le site, sans friction.</span>
+      </div>
+    </li>
+    <li class="obj-item">
+      <div class="obj-num">4</div>
+      <div class="obj-text">
+        <strong>SEO local Ajaccio & Corse</strong>
+        <span>Être trouvé sur Google par les propriétaires qui cherchent une conciergerie à Ajaccio ou en Corse-du-Sud — avant les concurrents.</span>
+      </div>
+    </li>
+    <li class="obj-item">
+      <div class="obj-num">5</div>
+      <div class="obj-text">
+        <strong>Réservations directes voyageurs</strong>
+        <span>Permettre aux voyageurs de réserver les biens gérés directement sur le site, sans passer par Airbnb ou Booking (objectif secondaire mais stratégique).</span>
+      </div>
+    </li>
+    <li class="obj-item">
+      <div class="obj-num">6</div>
+      <div class="obj-text">
+        <strong>Notoriété locale</strong>
+        <span>Installer AMODEA comme la référence conciergerie humaine et de qualité sur Ajaccio et la région, via le blog et le contenu éditorial.</span>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     04 — ARBORESCENCE
+══════════════════════════════════════════════ -->
+<section id="bp-section-04">
+  <span class="section-num">04</span>
+  <h2 class="section-title">Arborescence du Site</h2>
+  <p class="section-desc">Structure recommandée des pages, avec leur logique rédactionnelle et leur potentiel SEO.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Page</th>
+          <th>Framework</th>
+          <th>Mot-clé principal</th>
+          <th>SEO</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Accueil</strong></td>
+          <td>AIDA</td>
+          <td>conciergerie Ajaccio location courte durée</td>
+          <td><span class="badge-seo badge-fort">Fort</span></td>
+        </tr>
+        <tr>
+          <td><strong>Offre Propriétaires</strong></td>
+          <td>PAS</td>
+          <td>conciergerie Airbnb Ajaccio propriétaire</td>
+          <td><span class="badge-seo badge-fort">Fort</span></td>
+        </tr>
+        <tr>
+          <td><strong>Estimation gratuite</strong></td>
+          <td>BAB</td>
+          <td>estimation revenus location Ajaccio</td>
+          <td><span class="badge-seo badge-moyen">Moyen</span></td>
+        </tr>
+        <tr>
+          <td><strong>Réservation directe (Voyageurs)</strong></td>
+          <td>AIDA</td>
+          <td>location vacances Ajaccio Corse</td>
+          <td><span class="badge-seo badge-fort">Fort</span></td>
+        </tr>
+        <tr>
+          <td><strong>À propos — Sandra & AMODEA</strong></td>
+          <td>Storytelling</td>
+          <td>conciergerie corse humaine Ajaccio</td>
+          <td><span class="badge-seo badge-moyen">Moyen</span></td>
+        </tr>
+        <tr>
+          <td><strong>SEO Local — Ajaccio</strong></td>
+          <td>PAS</td>
+          <td>conciergerie location courte durée Ajaccio</td>
+          <td><span class="badge-seo badge-fort">Fort</span></td>
+        </tr>
+        <tr>
+          <td><strong>SEO Local — Corse-du-Sud</strong></td>
+          <td>PAS</td>
+          <td>conciergerie Airbnb Corse-du-Sud</td>
+          <td><span class="badge-seo badge-moyen">Moyen</span></td>
+        </tr>
+        <tr>
+          <td><strong>Blog</strong></td>
+          <td>Éditorial</td>
+          <td>location saisonnière Corse conseils</td>
+          <td><span class="badge-seo badge-fort">Fort</span></td>
+        </tr>
+        <tr>
+          <td><strong>Contact</strong></td>
+          <td>—</td>
+          <td>contacter conciergerie Ajaccio</td>
+          <td><span class="badge-seo badge-faible">Faible</span></td>
+        </tr>
+        <tr>
+          <td><strong>Mentions légales / CGV</strong></td>
+          <td>—</td>
+          <td>—</td>
+          <td><span class="badge-seo badge-faible">Faible</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top: 20px; background: rgba(201,168,76,0.07); border-radius: 10px; padding: 16px 20px; font-size: 13px; color: var(--texte-leger);">
+    <strong style="color: var(--bleu-marine);">Note :</strong> La page "Offre Propriétaires" regroupe en une seule page tous les services inclus (annonces, accueil autonome, ménage, linge, suivi). Pas de page par service individuel. Les 2 pages locales SEO sont les seules dédiées à la géolocalisation.
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     05 — COCON SÉMANTIQUE
+══════════════════════════════════════════════ -->
+<section id="bp-section-05">
+  <span class="section-num">05</span>
+  <h2 class="section-title">Cocon Sémantique</h2>
+  <p class="section-desc">Organisation thématique du contenu pour maximiser l'autorité SEO et guider l'utilisateur naturellement.</p>
+
+  <div class="grid-3">
+    <div class="cluster-block">
+      <div class="cluster-title"><span class="cluster-dot dot-1"></span> Cluster 1 — Propriétaires</div>
+      <ul>
+        <li>Accueil</li>
+        <li>Offre Propriétaires</li>
+        <li>Estimation gratuite</li>
+        <li>À propos</li>
+        <li>SEO Local Ajaccio</li>
+        <li>SEO Local Corse-du-Sud</li>
+        <li>Articles blog : conseils propriétaires</li>
+      </ul>
+    </div>
+    <div class="cluster-block">
+      <div class="cluster-title"><span class="cluster-dot dot-2"></span> Cluster 2 — Voyageurs</div>
+      <ul>
+        <li>Réservation directe</li>
+        <li>Accueil (section voyageurs)</li>
+        <li>Articles blog : séjours Ajaccio / Corse</li>
+        <li>Contact</li>
+      </ul>
+    </div>
+    <div class="cluster-block">
+      <div class="cluster-title"><span class="cluster-dot dot-3"></span> Cluster 3 — Confiance & Marque</div>
+      <ul>
+        <li>À propos — Sandra & AMODEA</li>
+        <li>Articles blog : coulisses, engagements</li>
+        <li>Accueil (section réassurance)</li>
+        <li>Contact</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="maillage-block">
+    <h3>Logique de maillage interne</h3>
+    <div class="maillage-row">
+      <span class="maillage-source">Accueil</span>
+      <span class="maillage-arrow">→</span>
+      <span class="maillage-dest">Offre Propriétaires</span>
+      <span class="maillage-arrow">→</span>
+      <span class="maillage-dest">Estimation gratuite</span>
+      <span class="maillage-arrow">→</span>
+      <span class="maillage-dest">Contact</span>
+    </div>
+    <div class="maillage-row">
+      <span class="maillage-source">SEO Local Ajaccio</span>
+      <span class="maillage-arrow">→</span>
+      <span class="maillage-dest">Offre Propriétaires</span>
+      <span class="maillage-arrow">→</span>
+      <span class="maillage-dest">À propos</span>
+    </div>
+    <div class="maillage-row">
+      <span class="maillage-source">Blog</span>
+      <span class="maillage-arrow">→</span>
+      <span class="maillage-dest">Offre Propriétaires</span>
+      <span class="maillage-arrow">→</span>
+      <span class="maillage-dest">Estimation gratuite</span>
+    </div>
+    <div class="maillage-row">
+      <span class="maillage-source">À propos</span>
+      <span class="maillage-arrow">→</span>
+      <span class="maillage-dest">Offre Propriétaires</span>
+      <span class="maillage-arrow">→</span>
+      <span class="maillage-dest">Contact</span>
+    </div>
+    <div class="maillage-row">
+      <span class="maillage-source">Réservation directe</span>
+      <span class="maillage-arrow">→</span>
+      <span class="maillage-dest">Accueil</span>
+      <span class="maillage-arrow">→</span>
+      <span class="maillage-dest">Contact</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     06 — TUNNEL DE CONVERSION
+══════════════════════════════════════════════ -->
+<section id="bp-section-06">
+  <span class="section-num">06</span>
+  <h2 class="section-title">Tunnel de Conversion</h2>
+  <p class="section-desc">Le parcours d'un propriétaire depuis sa première recherche Google jusqu'à la signature avec AMODEA.</p>
+
+  <div class="tunnel-steps">
+    <div class="tunnel-step">
+      <div class="tunnel-num">1</div>
+      <h3>Découverte</h3>
+      <ul>
+        <li>Google "conciergerie Ajaccio"</li>
+        <li>Bouche-à-oreille local</li>
+        <li>Réseaux sociaux</li>
+      </ul>
+      <p style="margin-top: 10px;"><strong style="color: var(--bleu-marine);">Page :</strong> Accueil / SEO Local</p>
+      <p><strong style="color: var(--bleu-marine);">CTA :</strong> "Estimer mes revenus gratuitement"</p>
+    </div>
+    <div class="tunnel-step">
+      <div class="tunnel-num">2</div>
+      <h3>Intérêt</h3>
+      <ul>
+        <li>Lecture de l'offre propriétaires</li>
+        <li>Exploration du blog</li>
+        <li>Lecture de la page À propos</li>
+      </ul>
+      <p style="margin-top: 10px;"><strong style="color: var(--bleu-marine);">Page :</strong> Offre Propriétaires / À propos</p>
+      <p><strong style="color: var(--bleu-marine);">CTA :</strong> "Réserver un appel découverte"</p>
+    </div>
+    <div class="tunnel-step">
+      <div class="tunnel-num">3</div>
+      <h3>Confiance</h3>
+      <ul>
+        <li>Lecture des témoignages</li>
+        <li>Transparence tarifaire vérifiée</li>
+        <li>Audit logement gratuit proposé</li>
+      </ul>
+      <p style="margin-top: 10px;"><strong style="color: var(--bleu-marine);">Page :</strong> Offre / À propos / Témoignages</p>
+      <p><strong style="color: var(--bleu-marine);">CTA :</strong> "Je veux un audit de mon logement"</p>
+    </div>
+    <div class="tunnel-step">
+      <div class="tunnel-num">4</div>
+      <h3>Conversion</h3>
+      <ul>
+        <li>Prise de RDV en ligne</li>
+        <li>Formulaire qualifiant rempli</li>
+        <li>Appel + visite sur place</li>
+      </ul>
+      <p style="margin-top: 10px;"><strong style="color: var(--bleu-marine);">Page :</strong> Contact / Estimation</p>
+      <p><strong style="color: var(--bleu-marine);">CTA :</strong> "Démarrer avec AMODEA"</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     07 — LEVIERS MARKETING
+══════════════════════════════════════════════ -->
+<section id="bp-section-07">
+  <span class="section-num">07</span>
+  <h2 class="section-title">Leviers Marketing Recommandés</h2>
+  <p class="section-desc">Les outils et contenus à activer pour transformer les visiteurs en clients propriétaires.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="levier-icon">🎁</div>
+      <h3>Lead Magnet</h3>
+      <p><strong>"Guide : Mettre son logement en location à Ajaccio — les 7 étapes essentielles"</strong><br>Un PDF téléchargeable simple, pratique et rassurant. Il positionne Sandra comme experte locale et capte l'email du propriétaire dès la première visite.</p>
+    </div>
+    <div class="card">
+      <div class="levier-icon">📅</div>
+      <h3>Prise de RDV en ligne</h3>
+      <p><strong>Outil recommandé : Calendly ou TidyCal</strong><br>Intégré directement dans les pages Offre Propriétaires et Contact. Permet de réserver l'appel découverte ou l'audit logement en 30 secondes, sans email aller-retour.</p>
+    </div>
+    <div class="card">
+      <div class="levier-icon">⭐</div>
+      <h3>Preuve sociale</h3>
+      <p><strong>Témoignages vidéo courts de propriétaires (30–60 sec)</strong> + avis Google affichés sur la page d'accueil et l'offre. Idéalement filmés en extérieur ajaccien pour ancrer la dimension locale et chaleureuse d'AMODEA.</p>
+    </div>
+    <div class="card">
+      <div class="levier-icon">📋</div>
+      <h3>Formulaire qualifiant</h3>
+      <p>Champs recommandés : <strong>Prénom / Type de bien (appartement, villa, studio…) / Nombre de couchages / Adresse approximative / Déjà en ligne ? (Oui / Non) / Disponibilité pour un appel</strong>. Permet à Sandra de préparer chaque premier échange.</p>
+    </div>
+    <div class="card">
+      <div class="levier-icon">✉️</div>
+      <h3>Newsletter</h3>
+      <p><strong>Angle éditorial :</strong> "La lettre des propriétaires corses" — des conseils saisonniers (préparer son logement pour l'été, gérer la basse saison), des retours d'expérience et les actualités d'AMODEA. Rythme : 1 fois par mois.</p>
+    </div>
+    <div class="card">
+      <div class="levier-icon">📲</div>
+      <h3>Estimation gratuite (QR Code + Formulaire)</h3>
+      <p>Un accès rapide depuis la page d'accueil et la page offre. Réponse rapide, sans engagement. C'est la promesse la plus forte d'AMODEA et le meilleur point d'entrée pour transformer un curieux en prospect qualifié.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     08 — DIRECTION VISUELLE ET ÉDITORIALE
+══════════════════════════════════════════════ -->
+<section id="bp-section-08">
+  <span class="section-num">08</span>
+  <h2 class="section-title">Direction Visuelle & Éditoriale</h2>
+  <p class="section-desc">L'univers graphique et éditorial qui traduit visuellement l'âme d'AMODEA — chaleureux, ancré, élégant.</p>
+
+  <div class="palette-grid">
+    <div class="color-swatch">
+      <div class="color-box" style="background: #1B2A4A;"></div>
+      <span class="color-name">Bleu Marine</span>
+      <span class="color-hex">#1B2A4A</span>
+    </div>
+    <div class="color-swatch">
+      <div class="color-box" style="background: #C9A84C;"></div>
+      <span class="color-name">Or Ajaccien</span>
+      <span class="color-hex">#C9A84C</span>
+    </div>
+    <div class="color-swatch">
+      <div class="color-box" style="background: #F5EFE0;"></div>
+      <span class="color-name">Beige Sable</span>
+      <span class="color-hex">#F5EFE0</span>
+    </div>
+    <div class="color-swatch">
+      <div class="color-box" style="background: #4A6741;"></div>
+      <span class="color-name">Vert Maquis</span>
+      <span class="color-hex">#4A6741</span>
+    </div>
+    <div class="color-swatch">
+      <div class="color-box" style="background: #FDFAF5;"></div>
+      <span class="color-name">Blanc Ivoire</span>
+      <span class="color-hex">#FDFAF5</span>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="visuel-card">
+      <h3>Univers visuel recommandé</h3>
+      <ul>
+        <li>Photographies lumineuses de logements cosy à Ajaccio (lumière dorée, mer en fond)</li>
+        <li>Portrait chaleureux de Sandra, en contexte (logement, extérieur corse)</li>
+        <li>Médaillon illustratif inspiré du logo — figure féminine, foulard, héritage corse</li>
+        <li>Typographie Playfair Display (titres) pour l'élégance, Inter (corps) pour la clarté</li>
+        <li>Illustrations ou icônes lignes fines, teintées or, sur fond beige ou blanc ivoire</li>
+      </ul>
+    </div>
+    <div class="visuel-card">
+      <h3>Ambiance éditoriale</h3>
+      <ul>
+        <li>Écriture à la première personne — Sandra parle, pas "nous"</li>
+        <li>Courtes phrases percutantes, ponctuées de virgules émotionnelles</li>
+        <li>Références à l'île, aux saisons, aux odeurs du maquis et à la mer</li>
+        <li>Titres de section en Playfair, longs et lyriques — style éditorial premium</li>
+        <li>Aucun jargon juridique ou financier — tout est dit simplement, avec cœur</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     09 — ARTICLES BLOG
+══════════════════════════════════════════════ -->
+<section id="bp-section-09">
+  <span class="section-num">09</span>
+  <h2 class="section-title">Articles Blog Recommandés</h2>
+  <p class="section-desc">Une sélection éditoriale pour asseoir l'expertise d'AMODEA et attirer des propriétaires en recherche active.</p>
+
+  <div class="table-wrap" style="margin-bottom: 32px;">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Titre de l'article</th>
+          <th>Cluster</th>
+          <th>Intention de recherche</th>
+          <th>Priorité</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color: var(--dore); font-weight: 700;">01</td>
+          <td><strong>Louer son appartement à Ajaccio sur Airbnb : par où commencer ?</strong></td>
+          <td>Propriétaires</td>
+          <td>Informationnelle — débutant</td>
+          <td><span class="badge-prio badge-prio-1">Prioritaire</span></td>
+        </tr>
+        <tr>
+          <td style="color: var(--dore); font-weight: 700;">02</td>
+          <td><strong>Combien peut-on gagner avec une location courte durée à Ajaccio en haute saison ?</strong></td>
+          <td>Propriétaires</td>
+          <td>Transactionnelle — estimation revenus</td>
+          <td><span class="badge-prio badge-prio-1">Prioritaire</span></td>
+        </tr>
+        <tr>
+          <td style="color: var(--dore); font-weight: 700;">03</td>
+          <td><strong>Conciergerie ou gestion en autonomie : que choisir pour votre logement en Corse ?</strong></td>
+          <td>Propriétaires</td>
+          <td>Comparaison — aide à la décision</td>
+          <td><span class="badge-prio badge-prio-1">Prioritaire</span></td>
+        </tr>
+        <tr>
+          <td style="color: var(--dore); font-weight: 700;">04</td>
+          <td><strong>5 erreurs à éviter avant de mettre son logement en location à Ajaccio</strong></td>
+          <td>Propriétaires</td>
+          <td>Informationnelle — prévention</td>
+          <td><span class="badge-prio badge-prio-2">Moyen</span></td>
+        </tr>
+        <tr>
+          <td style="color: var(--dore); font-weight: 700;">05</td>
+          <td><strong>Préparer son logement pour l'été corse : checklist complète</strong></td>
+          <td>Propriétaires</td>
+          <td>Informationnelle — saisonnière</td>
+          <td><span class="badge-prio badge-prio-2">Moyen</span></td>
+        </tr>
+        <tr>
+          <td style="color: var(--dore); font-weight: 700;">06</td>
+          <td><strong>Ajaccio en dehors de l'été : pourquoi la basse saison est une opportunité pour les propriétaires</strong></td>
+          <td>Propriétaires</td>
+          <td>Informationnelle — anti-saisonnalité</td>
+          <td><span class="badge-prio badge-prio-2">Moyen</span></td>
+        </tr>
+        <tr>
+          <td style="color: var(--dore); font-weight: 700;">07</td>
+          <td><strong>Pourquoi j'ai créé AMODEA : Sandra raconte sa vision de la conciergerie à la corse</strong></td>
