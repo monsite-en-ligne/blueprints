@@ -1,0 +1,2807 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blueprint Stratégique — Douce Intendance</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --creme: #F8F3E9;
+    --marine: #1E2A44;
+    --cuivre: #B8734A;
+    --blanc: #FFFFFF;
+    --marine-light: #2d3f63;
+    --text-body: #3a3a3a;
+    --text-light: #6b6b6b;
+    --shadow: 0 2px 12px rgba(0,0,0,0.06);
+    --radius: 14px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-body);
+    background: var(--blanc);
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* ── COUVERTURE ── */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0e1829 0%, var(--marine) 50%, #2d3f63 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at center, rgba(184,115,74,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-badge {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cuivre);
+    border: 1px solid rgba(184,115,74,0.5);
+    padding: 8px 20px;
+    border-radius: 30px;
+    margin-bottom: 32px;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--blanc);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+  }
+
+  .cover-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 56px;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cover-meta-item {
+    text-align: center;
+  }
+
+  .cover-meta-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cuivre);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .cover-meta-value {
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 400;
+  }
+
+  .cover-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(255,255,255,0.2);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 80px 60px;
+  }
+
+  section:nth-child(even) {
+    background: var(--creme);
+  }
+
+  section:nth-child(odd) {
+    background: var(--blanc);
+  }
+
+  .section-header {
+    margin-bottom: 48px;
+  }
+
+  .section-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cuivre);
+    margin-bottom: 12px;
+  }
+
+  .section-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--cuivre);
+    opacity: 0.6;
+    margin-right: 8px;
+  }
+
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--marine);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--text-light);
+    max-width: 600px;
+  }
+
+  /* ── CARDS ── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--blanc);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px;
+    page-break-inside: avoid;
+  }
+
+  section:nth-child(odd) .card {
+    background: var(--blanc);
+  }
+
+  section:nth-child(even) .card {
+    background: var(--blanc);
+  }
+
+  .card-icon {
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--marine);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .card p, .card li {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  .card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .card ul li {
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .card ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--cuivre);
+    font-size: 11px;
+    top: 6px;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: linear-gradient(135deg, var(--marine) 0%, var(--marine-light) 100%);
+    border-radius: var(--radius);
+    padding: 40px 48px;
+    color: var(--blanc);
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+    page-break-inside: avoid;
+  }
+
+  .highlight-box::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(184,115,74,0.15);
+    pointer-events: none;
+  }
+
+  .highlight-box .label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cuivre);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .highlight-box p {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--blanc);
+    line-height: 1.6;
+    max-width: 760px;
+  }
+
+  .highlight-box .sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 16px;
+    font-style: normal;
+  }
+
+  /* ── PILIERS ── */
+  .pilier-card {
+    background: var(--blanc);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px;
+    border-left: 3px solid var(--cuivre);
+    page-break-inside: avoid;
+  }
+
+  .pilier-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--marine);
+    margin-bottom: 10px;
+  }
+
+  .pilier-card p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* ── OBJECTIFS ── */
+  .objectif-item {
+    background: var(--blanc);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 32px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    page-break-inside: avoid;
+  }
+
+  .objectif-rank {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--cuivre);
+    opacity: 0.3;
+    font-weight: 700;
+    line-height: 1;
+    min-width: 36px;
+  }
+
+  .objectif-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--marine);
+    margin-bottom: 6px;
+  }
+
+  .objectif-content p {
+    font-size: 14px;
+    color: var(--text-light);
+  }
+
+  .objectifs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* ── TABLEAU ARBORESCENCE ── */
+  .table-wrapper {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--blanc);
+    border-radius: var(--radius);
+    overflow: hidden;
+    font-size: 14px;
+  }
+
+  thead th {
+    background: var(--marine);
+    color: var(--blanc);
+    padding: 16px 20px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    transition: background 0.2s;
+  }
+
+  tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  tbody tr:hover {
+    background: var(--creme);
+  }
+
+  tbody td {
+    padding: 16px 20px;
+    color: var(--text-body);
+    vertical-align: top;
+  }
+
+  td:first-child {
+    font-weight: 600;
+    color: var(--marine);
+  }
+
+  /* ── BADGES SEO ── */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-fort {
+    background: rgba(34,139,87,0.12);
+    color: #228b57;
+  }
+
+  .badge-moyen {
+    background: rgba(184,115,74,0.12);
+    color: #B8734A;
+  }
+
+  .badge-faible {
+    background: rgba(100,100,100,0.1);
+    color: #666;
+  }
+
+  /* ── PRIORITÉ BLOG ── */
+  .badge-prioritaire {
+    background: rgba(30,42,68,0.12);
+    color: var(--marine);
+  }
+
+  /* ── COCON ── */
+  .cluster-card {
+    background: var(--blanc);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px;
+    page-break-inside: avoid;
+  }
+
+  .cluster-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--marine);
+    margin-bottom: 8px;
+  }
+
+  .cluster-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--cuivre);
+    background: rgba(184,115,74,0.1);
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  .cluster-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .cluster-card ul li {
+    font-size: 14px;
+    color: var(--text-light);
+    padding: 5px 0;
+    padding-left: 18px;
+    position: relative;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .cluster-card ul li:last-child {
+    border-bottom: none;
+  }
+
+  .cluster-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--cuivre);
+    font-size: 12px;
+  }
+
+  /* ── MAILLAGE ── */
+  .maillage-card {
+    background: var(--blanc);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 32px;
+    page-break-inside: avoid;
+  }
+
+  .maillage-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--marine);
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+
+  .maillage-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-light);
+    padding: 5px 0;
+  }
+
+  .maillage-link .source {
+    font-weight: 600;
+    color: var(--marine);
+  }
+
+  .maillage-link .arrow {
+    color: var(--cuivre);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .maillage-link .target {
+    color: var(--text-light);
+  }
+
+  /* ── TUNNEL ── */
+  .tunnel-step {
+    background: var(--blanc);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px;
+    position: relative;
+    page-break-inside: avoid;
+  }
+
+  .tunnel-step-number {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cuivre);
+    margin-bottom: 10px;
+  }
+
+  .tunnel-step h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--marine);
+    margin-bottom: 20px;
+  }
+
+  .tunnel-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tunnel-meta-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13px;
+  }
+
+  .tunnel-meta-label {
+    font-weight: 600;
+    color: var(--marine);
+    min-width: 90px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-top: 2px;
+  }
+
+  .tunnel-meta-value {
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ── LEVIERS ── */
+  .levier-card {
+    background: var(--blanc);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px;
+    page-break-inside: avoid;
+  }
+
+  .levier-card .levier-icon {
+    font-size: 24px;
+    margin-bottom: 14px;
+  }
+
+  .levier-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--marine);
+    margin-bottom: 10px;
+  }
+
+  .levier-card p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* ── PALETTE ── */
+  .palette-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+    margin: 40px 0;
+  }
+
+  .palette-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .palette-swatch {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .palette-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--marine);
+    text-align: center;
+  }
+
+  .palette-hex {
+    font-size: 11px;
+    color: var(--text-light);
+    font-family: monospace;
+  }
+
+  /* ── DIRECTION VISUELLE ── */
+  .visuel-tag {
+    display: inline-block;
+    font-size: 13px;
+    color: var(--text-light);
+    background: rgba(30,42,68,0.06);
+    padding: 8px 16px;
+    border-radius: 20px;
+    margin: 4px;
+  }
+
+  /* ── BLOG ── */
+  .blog-card {
+    background: var(--blanc);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 32px;
+    page-break-inside: avoid;
+  }
+
+  .blog-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--marine);
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .blog-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .blog-meta-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-light);
+    background: rgba(0,0,0,0.04);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--marine);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 40px 60px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  footer strong {
+    color: rgba(255,255,255,0.85);
+    font-weight: 600;
+  }
+
+  footer .footer-divider {
+    display: inline-block;
+    margin: 0 12px;
+    opacity: 0.3;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .cover-title {
+      font-size: 42px;
+    }
+
+    .cover-meta {
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .cover-divider {
+      display: none;
+    }
+
+    section {
+      padding: 48px 24px;
+    }
+
+    h2.section-title {
+      font-size: 26px;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+      grid-template-columns: 1fr;
+    }
+
+    .highlight-box {
+      padding: 28px 24px;
+    }
+
+    .highlight-box p {
+      font-size: 18px;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      min-width: 600px;
+    }
+
+    .palette-grid {
+      gap: 16px;
+    }
+
+    footer {
+      padding: 32px 24px;
+    }
+
+    .objectif-item {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .objectif-rank {
+      font-size: 28px;
+    }
+
+    .tunnel-meta-row {
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .maillage-link {
+      flex-wrap: wrap;
+    }
+  }
+
+  @media print {
+    section { page-break-inside: avoid; }
+    .cover { page-break-after: always; min-height: auto; padding: 80px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── COUVERTURE ── -->
+<div class="cover">
+  <div class="cover-badge">Blueprint Stratégique — Document Confidentiel</div>
+  <h1 class="cover-title">Douce Intendance</h1>
+  <p class="cover-subtitle">Votre bien mérite toute notre attention</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Client</span>
+      <span class="cover-meta-value">Aurélie Pélissier</span>
+    </div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Secteur</span>
+      <span class="cover-meta-value">Conciergerie & Valorisation immobilière</span>
+    </div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Zone</span>
+      <span class="cover-meta-value">Alpilles · Luberon · Provence</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── 01 — POSITIONNEMENT ── -->
+<section id="bp-section-01">
+  <div class="section-header">
+    <div class="section-badge"><span class="section-number">01 —</span> Positionnement</div>
+    <h2 class="section-title">L'identité stratégique de Douce Intendance</h2>
+    <p class="section-desc">Ce que vous incarnez, ce que vous dites et comment vous vous distinguez sur votre marché.</p>
+  </div>
+
+  <div class="highlight-box" style="margin-bottom:40px;">
+    <span class="label">Promesse de valeur principale</span>
+    <p>« Propriétaires en Provence, récupérez votre liberté : Douce Intendance prend soin de votre logement avec le sens du détail et l'attention qui fait la différence. »</p>
+    <p class="sub">Ligne directrice : accompagnement local de proximité, intendance personnalisée et valorisation du patrimoine, sans friction pour le propriétaire.</p>
+  </div>
+
+  <div style="margin-bottom:40px;">
+    <div class="section-badge" style="margin-bottom:16px;">Ton éditorial</div>
+    <div class="grid-3">
+      <div class="card" style="text-align:center;">
+        <div class="card-icon">✦</div>
+        <h3>Chaleureux</h3>
+        <p>Un ton humain, bienveillant et proche du propriétaire, sans distance corporate.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="card-icon">✦</div>
+        <h3>Raffiné</h3>
+        <p>Une expression soignée et élégante, à l'image de l'univers provençal de luxe discret revendiqué.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="card-icon">✦</div>
+        <h3>Rassurant</h3>
+        <p>Des formulations qui dissipent les craintes et installent la confiance dès la première lecture.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-badge" style="margin-bottom:16px;">Piliers de différenciation</div>
+  <div class="grid-2">
+    <div class="pilier-card">
+      <h3>Expérience propriétaire vécue de l'intérieur</h3>
+      <p>Aurélie est elle-même propriétaire de Maison Renaissance. Elle comprend les enjeux, les imprévus et les attentes des propriétaires car elle les a vécus personnellement.</p>
+    </div>
+    <div class="pilier-card">
+      <h3>Interlocutrice unique, ancrage local fort</h3>
+      <p>Une seule interlocutrice dédiée, implantée à Saint-Andiol, qui connaît le terrain, les spécificités locales et reste disponible pour chaque propriétaire.</p>
+    </div>
+    <div class="pilier-card">
+      <h3>Service complet de A à Z, sans friction</h3>
+      <p>Du forfait de démarrage à la gestion quotidienne, en passant par le home staging : tout est pris en charge par une seule et même professionnelle.</p>
+    </div>
+    <div class="pilier-card">
+      <h3>Home staging intégré comme levier de rentabilité</h3>
+      <p>La valorisation esthétique du bien est proposée dès le départ, ce qui différencie Douce Intendance des conciergeries purement opérationnelles.</p>
+    </div>
+    <div class="pilier-card">
+      <h3>Transparence et pilotage par la performance</h3>
+      <p>Rapports mensuels, ajustements tarifaires, suivi des avis voyageurs : le propriétaire reste informé et maître de ses décisions à chaque étape.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 02 — CLIENT CIBLE ── -->
+<section id="bp-section-02">
+  <div class="section-header">
+    <div class="section-badge"><span class="section-number">02 —</span> Client Cible</div>
+    <h2 class="section-title">Le propriétaire que vous devez convaincre</h2>
+    <p class="section-desc">Profil, motivations, freins et critères de décision de votre audience prioritaire.</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:24px;">
+    <div class="card">
+      <div class="card-icon">👤</div>
+      <h3>Profil type</h3>
+      <ul>
+        <li>35–65 ans, actif ou en préretraite</li>
+        <li>Propriétaire d'une résidence secondaire en Provence ou investisseur locatif</li>
+        <li>Peu disponible pour gérer son bien au quotidien</li>
+        <li>Sensible à la qualité, l'esthétique et la réputation de son logement</li>
+        <li>Basé localement ou à distance (région parisienne, grandes métropoles)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">💡</div>
+      <h3>Motivations principales</h3>
+      <ul>
+        <li>Générer des revenus complémentaires sans y passer du temps</li>
+        <li>Déléguer en toute confiance à quelqu'un de sérieux et proche</li>
+        <li>Maintenir son bien en parfait état entre les séjours</li>
+        <li>Valoriser son patrimoine et améliorer son attractivité</li>
+        <li>Être guidé dès le lancement de la location saisonnière</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-icon">⚠️</div>
+      <h3>Freins et objections</h3>
+      <ul>
+        <li>« Est-ce que je peux vraiment faire confiance à quelqu'un que je ne connais pas ? »</li>
+        <li>« Les 24 % de commission, est-ce que ça vaut vraiment le coup ? »</li>
+        <li>« Je ne sais pas si mon logement est compatible avec la location courte durée »</li>
+        <li>« J'ai peur de perdre le contrôle sur mon bien et mes décisions »</li>
+        <li>« Est-ce qu'une petite structure peut vraiment tout gérer ? »</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">✅</div>
+      <h3>Critères de décision</h3>
+      <ul>
+        <li>Proximité géographique et disponibilité de l'interlocutrice</li>
+        <li>Transparence sur les tarifs et les services inclus</li>
+        <li>Expérience et légitimité de la fondatrice (parcours, preuves sociales)</li>
+        <li>Qualité visuelle et esthétique du site (reflet du service rendu)</li>
+        <li>Facilité à prendre contact ou à prendre rendez-vous</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── 03 — OBJECTIFS DU SITE ── -->
+<section id="bp-section-03">
+  <div class="section-header">
+    <div class="section-badge"><span class="section-number">03 —</span> Objectifs du Site</div>
+    <h2 class="section-title">Ce que le site doit accomplir</h2>
+    <p class="section-desc">Objectifs classés par ordre de priorité stratégique pour Douce Intendance.</p>
+  </div>
+
+  <div class="objectifs-list">
+    <div class="objectif-item">
+      <div class="objectif-rank">01</div>
+      <div class="objectif-content">
+        <h3>Génération de leads qualifiés</h3>
+        <p>Transformer les visiteurs propriétaires en contacts identifiés via un formulaire intelligent à 3 parcours distincts.</p>
+      </div>
+    </div>
+    <div class="objectif-item">
+      <div class="objectif-rank">02</div>
+      <div class="objectif-content">
+        <h3>Prise de rendez-vous en ligne</h3>
+        <p>Faciliter la prise de contact directe via un module de réservation de créneaux synchronisé avec les disponibilités d'Aurélie.</p>
+      </div>
+    </div>
+    <div class="objectif-item">
+      <div class="objectif-rank">03</div>
+      <div class="objectif-content">
+        <h3>Réassurance et instauration de confiance</h3>
+        <p>Mettre en valeur l'histoire, l'expérience, les valeurs et les preuves sociales pour lever les objections avant même la prise de contact.</p>
+      </div>
+    </div>
+    <div class="objectif-item">
+      <div class="objectif-rank">04</div>
+      <div class="objectif-content">
+        <h3>SEO local ciblé</h3>
+        <p>Être trouvé sur Google par les propriétaires qui cherchent une conciergerie dans les Alpilles, entre Alpilles et Luberon, ou en Provence.</p>
+      </div>
+    </div>
+    <div class="objectif-item">
+      <div class="objectif-rank">05</div>
+      <div class="objectif-content">
+        <h3>Notoriété et positionnement premium</h3>
+        <p>Imposer une image de marque raffinée et professionnelle, distincte des conciergeries génériques de la région.</p>
+      </div>
+    </div>
+    <div class="objectif-item">
+      <div class="objectif-rank">06</div>
+      <div class="objectif-content">
+        <h3>Nurturing et fidélisation</h3>
+        <p>Préparer le terrain pour une newsletter et un blog afin d'entretenir la relation avec les prospects qui ne sont pas encore prêts à franchir le pas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 04 — ARBORESCENCE ── -->
+<section id="bp-section-04">
+  <div class="section-header">
+    <div class="section-badge"><span class="section-number">04 —</span> Arborescence du Site</div>
+    <h2 class="section-title">Structure des pages recommandée</h2>
+    <p class="section-desc">Une page par offre globale. Les services sont détaillés à l'intérieur des pages d'offre. Maximum 2 pages locales SEO.</p>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Page</th>
+          <th>Framework</th>
+          <th>Mot-clé principal</th>
+          <th>Potentiel SEO</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Accueil</td>
+          <td>AIDA</td>
+          <td>Conciergerie location courte durée Provence</td>
+          <td><span class="badge badge-fort">Fort</span></td>
+        </tr>
+        <tr>
+          <td>Notre offre — Intendance locative</td>
+          <td>PAS</td>
+          <td>Conciergerie Airbnb Saint-Andiol Alpilles</td>
+          <td><span class="badge badge-fort">Fort</span></td>
+        </tr>
+        <tr>
+          <td>Valorisation immobilière & Home staging</td>
+          <td>BAB</td>
+          <td>Home staging valorisation immobilière Provence</td>
+          <td><span class="badge badge-moyen">Moyen</span></td>
+        </tr>
+        <tr>
+          <td>À propos — Aurélie Pélissier</td>
+          <td>AIDA</td>
+          <td>Conciergerie locale de confiance Bouches-du-Rhône</td>
+          <td><span class="badge badge-moyen">Moyen</span></td>
+        </tr>
+        <tr>
+          <td>Page locale SEO — Alpilles & environs</td>
+          <td>PAS</td>
+          <td>Conciergerie locations saisonnières dans les Alpilles</td>
+          <td><span class="badge badge-fort">Fort</span></td>
+        </tr>
+        <tr>
+          <td>Page locale SEO — Entre Alpilles et Luberon</td>
+          <td>PAS</td>
+          <td>Conciergerie entre Alpilles et Luberon</td>
+          <td><span class="badge badge-fort">Fort</span></td>
+        </tr>
+        <tr>
+          <td>Blog</td>
+          <td>—</td>
+          <td>Conseils location saisonnière Provence</td>
+          <td><span class="badge badge-fort">Fort</span></td>
+        </tr>
+        <tr>
+          <td>Contact & Prise de rendez-vous</td>
+          <td>AIDA</td>
+          <td>Contacter une conciergerie en Provence</td>
+          <td><span class="badge badge-faible">Faible</span></td>
+        </tr>
+        <tr>
+          <td>Mentions légales / Politique de confidentialité</td>
+          <td>—</td>
+          <td>—</td>
+          <td><span class="badge badge-faible">Faible</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── 05 — COCON SÉMANTIQUE ── -->
+<section id="bp-section-05">
+  <div class="section-header">
+    <div class="section-badge"><span class="section-number">05 —</span> Cocon Sémantique</div>
+    <h2 class="section-title">Architecture de contenu et maillage interne</h2>
+    <p class="section-desc">2 clusters thématiques principaux et leur logique de liens internes pour maximiser l'autorité SEO.</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:40px;">
+    <div class="cluster-card">
+      <span class="cluster-tag">Cluster 1</span>
+      <h3>Conciergerie & Intendance locative</h3>
+      <ul>
+        <li>Page pilier : Notre offre — Intendance locative</li>
+        <li>Page locale SEO : Alpilles & environs</li>
+        <li>Page locale SEO : Entre Alpilles et Luberon</li>
+        <li>Articles blog : déléguer sa location, optimiser ses annonces, accueil voyageurs</li>
+        <li>Page À propos (légitimité et expérience terrain)</li>
+      </ul>
+    </div>
+    <div class="cluster-card">
+      <span class="cluster-tag">Cluster 2</span>
+      <h3>Valorisation & Home staging</h3>
+      <ul>
+        <li>Page pilier : Valorisation immobilière & Home staging</li>
+        <li>Articles blog : home staging avant/après, préparer son logement, photographie immobilière</li>
+        <li>Page À propos (goût pour l'aménagement et la décoration)</li>
+        <li>Page Accueil (mention des prestations complémentaires)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-badge" style="margin-bottom:16px;">Logique de maillage interne</div>
+  <div class="grid-2">
+    <div class="maillage-card">
+      <h3>Depuis la page Accueil</h3>
+      <div class="maillage-link"><span class="source">Accueil</span><span class="arrow">→</span><span class="target">Intendance locative</span></div>
+      <div class="maillage-link"><span class="source">Accueil</span><span class="arrow">→</span><span class="target">Valorisation & Home staging</span></div>
+      <div class="maillage-link"><span class="source">Accueil</span><span class="arrow">→</span><span class="target">À propos</span></div>
+      <div class="maillage-link"><span class="source">Accueil</span><span class="arrow">→</span><span class="target">Contact & RDV</span></div>
+    </div>
+    <div class="maillage-card">
+      <h3>Depuis les pages d'offre</h3>
+      <div class="maillage-link"><span class="source">Intendance locative</span><span class="arrow">→</span><span class="target">Pages locales SEO</span></div>
+      <div class="maillage-link"><span class="source">Intendance locative</span><span class="arrow">→</span><span class="target">À propos</span></div>
+      <div class="maillage-link"><span class="source">Valorisation</span><span class="arrow">→</span><span class="target">Intendance locative</span></div>
+      <div class="maillage-link"><span class="source">Valorisation</span><span class="arrow">→</span><span class="target">Contact & RDV</span></div>
+    </div>
+    <div class="maillage-card">
+      <h3>Depuis le Blog</h3>
+      <div class="maillage-link"><span class="source">Articles Cluster 1</span><span class="arrow">→</span><span class="target">Intendance locative</span></div>
+      <div class="maillage-link"><span class="source">Articles Cluster 1</span><span class="arrow">→</span><span class="target">Pages locales SEO</span></div>
+      <div class="maillage-link"><span class="source">Articles Cluster 2</span><span class="arrow">→</span><span class="target">Valorisation & Home staging</span></div>
+      <div class="maillage-link"><span class="source">Tous articles</span><span class="arrow">→</span><span class="target">Contact & RDV</span></div>
+    </div>
+    <div class="maillage-card">
+      <h3>Depuis les pages locales SEO</h3>
+      <div class="maillage-link"><span class="source">Pages locales</span><span class="arrow">→</span><span class="target">Intendance locative</span></div>
+      <div class="maillage-link"><span class="source">Pages locales</span><span class="arrow">→</span><span class="target">À propos</span></div>
+      <div class="maillage-link"><span class="source">Pages locales</span><span class="arrow">→</span><span class="target">Contact & RDV</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 06 — TUNNEL DE CONVERSION ── -->
+<section id="bp-section-06">
+  <div class="section-header">
+    <div class="section-badge"><span class="section-number">06 —</span> Tunnel de Conversion</div>
+    <h2 class="section-title">Le parcours du propriétaire vers la prise de contact</h2>
+    <p class="section-desc">4 étapes clés pour transformer un visiteur inconnu en prospect qualifié puis en client.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="tunnel-step">
+      <div class="tunnel-step-number">Étape 01 — Découverte</div>
+      <h3>Le propriétaire vous trouve</h3>
+      <div class="tunnel-meta">
+        <div class="tunnel-meta-row">
+          <span class="tunnel-meta-label">Source</span>
+          <span class="tunnel-meta-value">Google (SEO local), réseaux sociaux, bouche-à-oreille, recommandation</span>
+        </div>
+        <div class="tunnel-meta-row">
+          <span class="tunnel-meta-label">Page</span>
+          <span class="tunnel-meta-value">Accueil, Pages locales SEO, Articles de blog</span>
+        </div>
+        <div class="tunnel-meta-row">
+          <span class="tunnel-meta-label">CTA</span>
+          <span class="tunnel-meta-value">« Découvrir notre offre » · « En savoir plus »</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tunnel-step">
+      <div class="tunnel-step-number">Étape 02 — Intérêt</div>
+      <h3>Il explore votre offre</h3>
+      <div class="tunnel-meta">
+        <div class="tunnel-meta-row">
+          <span class="tunnel-meta-label">Source</span>
+          <span class="tunnel-meta-value">Navigation interne depuis l'accueil ou le blog</span>
+        </div>
+        <div class="tunnel-meta-row">
+          <span class="tunnel-meta-label">Page</span>
+          <span class="tunnel-meta-value">Intendance locative, Valorisation & Home staging</span>
+        </div>
+        <div class="tunnel-meta-row">
+          <span class="tunnel-meta-label">CTA</span>
+          <span class="tunnel-meta-value">« Télécharger le guide gratuit » · « Estimer mon potentiel »</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tunnel-step">
+      <div class="tunnel-step-number">Étape 03 — Confiance</div>
+      <h3>Il vérifie votre légitimité</h3>
+      <div class="tunnel-meta">
+        <div class="tunnel-meta-row">
+          <span class="tunnel-meta-label">Source</span>
+          <span class="tunnel-meta-value">Navigation vers la page À propos, avis, témoignages</span>
+        </div>
+        <div class="tunnel-meta-row">
+          <span class="tunnel-meta-label">Page</span>
+          <span class="tunnel-meta-value">À propos, sections témoignages sur les pages d'offre</span>
+        </div>
+        <div class="tunnel-meta-row">
+          <span class="tunnel-meta-label">CTA</span>
+          <span class="tunnel-meta-value">« Prendre rendez-vous » · « Me contacter »</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tunnel-step">
+      <div class="tunnel-step-number">Étape 04 — Conversion</div>
+      <h3>Il passe à l'action</h3>
+      <div class="tunnel-meta">
+        <div class="tunnel-meta-row">
+          <span class="tunnel-meta-label">Source</span>
+          <span class="tunnel-meta-value">CTA présents sur toutes les pages, chat en direct</span>
+        </div>
+        <div class="tunnel-meta-row">
+          <span class="tunnel-meta-label">Page</span>
+          <span class="tunnel-meta-value">Contact & Prise de rendez-vous (formulaire 3 parcours)</span>
+        </div>
+        <div class="tunnel-meta-row">
+          <span class="tunnel-meta-label">CTA</span>
+          <span class="tunnel-meta-value">« Réserver un appel découverte » · « Envoyer ma demande »</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 07 — LEVIERS MARKETING ── -->
+<section id="bp-section-07">
+  <div class="section-header">
+    <div class="section-badge"><span class="section-number">07 —</span> Leviers Marketing Recommandés</div>
+    <h2 class="section-title">Les outils qui vont activer votre croissance</h2>
+    <p class="section-desc">5 leviers concrets à déployer pour générer et convertir des prospects propriétaires.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="levier-card">
+      <div class="levier-icon">📘</div>
+      <h3>Lead Magnet — Guide PDF gratuit</h3>
+      <p>« Guide : Comment louer votre résidence en Provence sans y passer du temps » — 5 à 8 pages illustrées. Proposé en échange d'un email, il positionne Aurélie comme experte avant même la prise de contact.</p>
+    </div>
+
+    <div class="levier-card">
+      <div class="levier-icon">📅</div>
+      <h3>Prise de RDV — Calendly ou Tidycal</h3>
+      <p>Module intégré directement sur la page Contact et en fin de chaque page d'offre. Permettre au propriétaire de réserver un appel découverte de 30 minutes selon les créneaux disponibles d'Aurélie.</p>
+    </div>
+
+    <div class="levier-card">
+      <div class="levier-icon">⭐</div>
+      <h3>Preuve sociale — Témoignages & Réalisations</h3>
+      <p>Avis Google mis en avant sur l'accueil et la page offre. Présentation de Maison Renaissance comme cas concret (photos, résultats). Badges de confiance et chiffres clés (taux de satisfaction, réactivité).</p>
+    </div>
+
+    <div class="levier-card">
+      <div class="levier-icon">📋</div>
+      <h3>Formulaire qualifiant — 3 parcours distincts</h3>
+      <p>Champs recommandés : situation du propriétaire (3 options) · commune du logement · type de bien · nombre de pièces · statut (déjà en location ou non) · disponibilité pour un rendez-vous · message libre.</p>
+    </div>
+
+    <div class="levier-card">
+      <div class="levier-icon">✉️</div>
+      <h3>Newsletter — Angle éditorial conseils propriétaires</h3>
+      <p>Envoi mensuel avec : actualité de la location saisonnière en Provence, astuce du mois pour optimiser son bien, coulisses de Douce Intendance, article blog récent. Ton chaleureux, signé Aurélie.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 08 — DIRECTION VISUELLE ── -->
+<section id="bp-section-08">
+  <div class="section-header">
+    <div class="section-badge"><span class="section-number">08 —</span> Direction Visuelle & Éditoriale</div>
+    <h2 class="section-title">L'identité esthétique de Douce Intendance</h2>
+    <p class="section-desc">Palette officielle définie par la cliente, univers visuel et éléments graphiques recommandés.</p>
+  </div>
+
+  <div class="section-badge" style="margin-bottom:24px; display:block;">Palette de couleurs officielle</div>
+
+  <div class="palette-grid">
+    <div class="palette-item">
+      <div class="palette-swatch" style="background:#F8F3E9; border: 1px solid #e0d9cc;"></div>
+      <span class="palette-name">Crème</span>
+      <span class="palette-hex">#F8F3E9</span>
+    </div>
+    <div class="palette-item">
+      <div class="palette-swatch" style="background:#1E2A44;"></div>
+      <span class="palette-name">Bleu marine</span>
+      <span class="palette-hex">#1E2A44</span>
+    </div>
+    <div class="palette-item">
+      <div class="palette-swatch" style="background:#B8734A;"></div>
+      <span class="palette-name">Cuivré</span>
+      <span class="palette-hex">#B8734A</span>
+    </div>
+    <div class="palette-item">
+      <div class="palette-swatch" style="background:#FFFFFF; border: 1px solid #e0e0e0;"></div>
+      <span class="palette-name">Blanc</span>
+      <span class="palette-hex">#FFFFFF</span>
+    </div>
+  </div>
+
+  <div style="margin-top: 48px;">
+    <div class="section-badge" style="margin-bottom:16px; display:block;">Typographies retenues</div>
+    <div class="grid-2" style="margin-bottom:40px;">
+      <div class="card">
+        <h3 style="font-family:'Playfair Display',serif; font-size:28px; font-weight:400; letter-spacing:1px; margin-bottom:12px;">Cormorant Garamond</h3>
+        <p>Utilisée pour les titres principaux, sous-titres et citations. Elle apporte l'élégance provençale et le luxe discret souhaités par Douce Intendance.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-family:'Inter',sans-serif; font-size:22px; font-weight:400; letter-spacing:2px; margin-bottom:12px;">Lato</h3>
+        <p>Utilisée pour les textes de corps, menus, boutons et formulaires. Lisibilité optimale sur tous les écrans, complémentaire à l'élégance de Cormorant Garamond.</p>
+      </div>
+    </div>
+
+    <div class="section-badge" style="margin-bottom:16px; display:block;">Univers visuel recommandé</div>
+    <div class="card" style="padding:32px;">
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <span class="visuel-tag">🌿 Motifs végétaux discrets (olivier, lavande en filigrane)</span>
+        <span class="visuel-tag">📸 Grandes photographies immobilières pleine largeur</span>
+        <span class="visuel-tag">〜 Courbes douces et transitions fluides entre les blocs</span>
+        <span class="visuel-tag">✦ Fins liserés et séparateurs cuivrés</span>
+        <span class="visuel-tag">🏡 Superpositions harmonieuses de texte et d'image</span>
+        <span class="visuel-tag">◻ Fonds crème généreux pour la respiration visuelle</span>
+        <span class="visuel-tag">🌅 Ambiance lumineuse, provençale, élégance discrète</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 09 — ARTICLES BLOG ── -->
+<section id="bp-section-09">
+  <div class="section-header">
+    <div class="section-badge"><span class="section-number">09 —</span> Articles Blog Recommandés</div>
+    <h2 class="section-title">Contenus éditoriaux pour asseoir votre autorité SEO</h2>
+    <p class="section-desc">7 sujets prioritaires pour alimenter vos 2 clusters thématiques et attirer des propriétaires qualifiés.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="blog-card">
+      <h3>Pourquoi confier son bien en Provence à une conciergerie locale plutôt qu'à une grande plateforme ?</h3>
+      <div class="blog-meta">
+        <span class="blog-meta-tag">Cluster 1 — Intendance</span>
+        <span class="blog-meta-tag">Intention : informationnelle</span>
+        <span class="badge badge-fort">Prioritaire</span>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <h3>Location saisonnière dans les Alpilles : comment estimer le potentiel de son logement ?</h3>
+      <div class="blog-meta">
+        <span class="blog-meta-tag">Cluster 1 — Intendance</span>
+        <span class="blog-meta-tag">Intention : informationnelle / transactionnelle</span>
+        <span class="badge badge-fort">Prioritaire</span>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <h3>Home staging : 5 transformations simples pour booster l'attractivité de votre bien avant les photos</h3>
+      <div class="blog-meta">
+        <span class="blog-meta-tag">Cluster 2 — Valorisation</span>
+        <span class="blog-meta-tag">Intention : informationnelle</span>
+        <span class="badge badge-fort">Prioritaire</span>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <h3>Résidence secondaire en Provence : louer ou ne pas louer ? Les vraies questions à se poser</h3>
+      <div class="blog-meta">
+        <span class="blog-meta-tag">Cluster 1 — Intendance</span>
+        <span class="blog-meta-tag">Intention : informationnelle</span>
+        <span class="badge badge-moyen">Moyen</span>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <h3>Annonce Airbnb : les erreurs qui font fuir les voyageurs et comment les éviter</h3>
+      <div class="blog-meta">
+        <span class="blog-meta-tag">Cluster 1 — Intendance</span>
+        <span class="blog-meta-tag">Intention : informationnelle</span>
+        <span class="badge badge-moyen">Moyen</span>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <h3>Valorisation immobilière avant vente ou location : home staging virtuel ou réel, que choisir ?</h3>
+      <div class="blog-meta">
+        <span class="blog-meta-tag">Cluster 2 — Valorisation</span>
+        <span class="blog-meta-tag">Intention : comparaison / décision</span>
+        <span class="badge badge-moyen">Moyen</span>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <h3>Saint-Rémy-de-Provence, Eygalières, Cavaillon : où louer son bien saisonnier dans les Alpilles ?</h3>
+      <div class="blog-meta">
+        <span class="blog-meta-tag">Cluster 1 — Intendance</span>
+        <span class="blog-meta-tag">Intention : locale / informationnelle</span>
+        <span class="badge badge-faible">Faible</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>
+    <strong>Douce Intendance</strong>
+    <span class="footer-divider">|</span>
+    Blueprint Stratégique — Document confidentiel réservé à Aurélie Pélissier
+    <span class="footer-divider">|</span>
+    Réalisé par <strong>AR Digital</strong>
+  </p>
+  <p style="margin-top: 10px; font-size: 12px; opacity: 0.5;">© AR Digital — Tous droits réservés. Ce document ne peut être reproduit ou transmis sans autorisation.</p>
+</footer>
+
+<style>
+  .bp-validation-box {
+    position: relative;
+    margin: 40px 0 18px;
+    padding: 26px 28px;
+    background: #ffffff;
+    border: 2px solid #E63329;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: all 0.25s ease;
+  }
+
+  .bp-validation-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: #E63329;
+    transition: background 0.25s ease;
+  }
+
+  .bp-validation-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 5px 10px;
+    background: #E63329;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .bp-validation-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 7px;
+  }
+
+  .bp-validation-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555555;
+    margin-bottom: 20px;
+  }
+
+  .bp-validation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .bp-validation-btn {
+    padding: 13px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .bp-validation-approve {
+    background: #1a1a1a;
+    color: #ffffff;
+    border: 2px solid #1a1a1a;
+  }
+
+  .bp-validation-approve:hover {
+    background: #333333;
+    border-color: #333333;
+    transform: translateY(-1px);
+  }
+
+  .bp-validation-comment {
+    background: #ffffff;
+    color: #1a1a1a;
+    border: 2px solid #d8d8d8;
+  }
+
+  .bp-validation-comment:hover {
+    border-color: #E63329;
+    color: #E63329;
+    background: #fff8f7;
+    transform: translateY(-1px);
+  }
+
+  .bp-comment-area {
+    display: none;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e5e5;
+  }
+
+  .bp-comment-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  .bp-comment-help {
+    margin-bottom: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #666666;
+  }
+
+  .bp-comment-textarea {
+    width: 100%;
+    min-height: 120px;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 2px solid #d8d8d8;
+    border-radius: 8px;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    outline: none;
+  }
+
+  .bp-comment-textarea:focus {
+    border-color: #E63329;
+  }
+
+  .bp-comment-error {
+    display: none;
+    margin-top: 7px;
+    color: #E63329;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .bp-save-comment {
+    margin-top: 12px;
+    background: #1a1a1a;
+    color: #ffffff;
+    border: 2px solid #1a1a1a;
+  }
+
+  .bp-save-comment:hover {
+    background: #333333;
+    border-color: #333333;
+  }
+
+  .bp-validation-result {
+    display: none;
+  }
+
+  .bp-result-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .bp-result-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    border-radius: 50%;
+    background: #198754;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .bp-result-title {
+    color: #146c43;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .bp-result-comment {
+    display: none;
+    margin: 14px 0;
+    padding: 14px 16px;
+    background: #ffffff;
+    border: 1px solid #b7dfc9;
+    border-radius: 8px;
+    color: #333333;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+
+  .bp-edit-choice {
+    margin-top: 8px;
+    padding: 9px 13px;
+    background: transparent;
+    color: #555555;
+    border: 1px solid #b7c9be;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .bp-edit-choice:hover {
+    background: #ffffff;
+    color: #1a1a1a;
+  }
+
+  .bp-validation-box.bp-completed {
+    background: #f2fbf6;
+    border-color: #198754;
+    box-shadow: 0 6px 20px rgba(25, 135, 84, 0.10);
+  }
+
+  .bp-validation-box.bp-completed::before {
+    background: #198754;
+  }
+
+  .bp-validation-box.bp-completed .bp-validation-label {
+    background: #198754;
+  }
+
+  /* VALIDATION FINALE */
+
+  .bp-final-validation {
+    margin: 60px 0 30px;
+    padding: 32px;
+    background: #f7f7f7;
+    border: 2px solid #d8d8d8;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.25s ease;
+  }
+
+  .bp-final-validation.bp-final-ready {
+    background: #f2fbf6;
+    border-color: #198754;
+  }
+
+  .bp-final-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 6px 11px;
+    background: #1a1a1a;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .bp-final-ready .bp-final-label {
+    background: #198754;
+  }
+
+  .bp-final-title {
+    margin: 0 0 8px;
+    color: #1a1a1a;
+    font-size: 26px;
+    line-height: 1.25;
+    font-weight: 800;
+  }
+
+  .bp-final-intro {
+    margin: 0 0 24px;
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .bp-final-progress {
+    margin-bottom: 25px;
+  }
+
+  .bp-final-progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 9px;
+  }
+
+  .bp-final-progress-text {
+    color: #1a1a1a;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .bp-final-progress-count {
+    color: #E63329;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .bp-final-ready .bp-final-progress-count {
+    color: #198754;
+  }
+
+  .bp-final-progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e1e1e1;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .bp-final-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #E63329;
+    border-radius: 20px;
+    transition: width 0.3s ease, background 0.3s ease;
+  }
+
+  .bp-final-ready .bp-final-progress-fill {
+    background: #198754;
+  }
+
+  .bp-final-list {
+    margin: 0 0 26px;
+    padding: 0;
+    list-style: none;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .bp-final-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .bp-final-item:last-child {
+    border-bottom: 0;
+  }
+
+  .bp-final-item-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .bp-final-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    border-radius: 50%;
+    background: #eeeeee;
+    color: #777777;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .bp-final-item.bp-item-completed .bp-final-icon {
+    background: #198754;
+    color: #ffffff;
+  }
+
+  .bp-final-section-name {
+    color: #333333;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .bp-final-status {
+    flex: 0 0 auto;
+    color: #888888;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .bp-final-item.bp-item-completed .bp-final-status {
+    color: #198754;
+  }
+
+  .bp-final-warning {
+    margin-bottom: 22px;
+    padding: 14px 16px;
+    background: #fff3f2;
+    border: 1px solid #f3c1bd;
+    border-radius: 8px;
+    color: #9c2e27;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  .bp-final-success-message {
+    display: none;
+    margin-bottom: 22px;
+    padding: 14px 16px;
+    background: #eaf7ef;
+    border: 1px solid #b7dfc9;
+    border-radius: 8px;
+    color: #146c43;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 700;
+  }
+
+  .bp-final-confirmation {
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    opacity: 0.5;
+    pointer-events: none;
+    transition: all 0.25s ease;
+  }
+
+  .bp-final-confirmation.bp-confirmation-enabled {
+    opacity: 1;
+    pointer-events: auto;
+    border-color: #b7dfc9;
+  }
+
+  .bp-final-checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .bp-final-checkbox {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    margin-top: 2px;
+    accent-color: #198754;
+    cursor: pointer;
+  }
+
+  .bp-final-checkbox-text {
+    color: #333333;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .bp-final-reference-note {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #eeeeee;
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .bp-final-submit {
+    width: 100%;
+    margin-top: 18px;
+    padding: 16px 20px;
+    background: #cccccc;
+    color: #777777;
+    border: 0;
+    border-radius: 9px;
+    cursor: not-allowed;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    transition: all 0.2s ease;
+  }
+
+  .bp-final-submit.bp-submit-enabled {
+    background: #198754;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .bp-final-submit.bp-submit-enabled:hover {
+    background: #146c43;
+    transform: translateY(-1px);
+  }
+
+  .bp-transmission-error {
+    display: none;
+    margin-top: 15px;
+    padding: 14px 16px;
+    background: #fff3f2;
+    border: 1px solid #f3c1bd;
+    border-radius: 8px;
+    color: #9c2e27;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  .bp-transmission-success {
+    display: none;
+    padding: 26px;
+    background: #eaf7ef;
+    border: 2px solid #198754;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .bp-transmission-success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 14px;
+    background: #198754;
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 25px;
+    font-weight: 800;
+  }
+
+  .bp-transmission-success-title {
+    margin-bottom: 8px;
+    color: #146c43;
+    font-size: 21px;
+    font-weight: 800;
+  }
+
+  .bp-transmission-success-text {
+    color: #365c47;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 600px) {
+    .bp-validation-box {
+      padding: 22px 20px;
+    }
+
+    .bp-validation-actions {
+      flex-direction: column;
+    }
+
+    .bp-validation-btn {
+      width: 100%;
+    }
+
+    .bp-final-validation {
+      padding: 24px 18px;
+    }
+
+    .bp-final-title {
+      font-size: 22px;
+    }
+
+    .bp-final-item {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bp-final-status {
+      padding-left: 34px;
+      text-align: left;
+    }
+  }
+</style>
+
+<div id="bp-validation-template" style="display:none;">
+  <div class="bp-validation-box">
+
+    <div class="bp-validation-pending">
+
+      <div class="bp-validation-label">
+        Action requise
+      </div>
+
+      <div class="bp-validation-title">
+        Validez cette section
+      </div>
+
+      <div class="bp-validation-text">
+        Vérifiez attentivement les informations ci-dessus avant de poursuivre.
+        Validez cette section si elle vous convient, ou indiquez les modifications
+        que vous souhaitez apporter.
+      </div>
+
+      <div class="bp-validation-actions">
+
+        <button
+          type="button"
+          class="bp-validation-btn bp-validation-approve"
+        >
+          ✓ Je valide cette section
+        </button>
+
+        <button
+          type="button"
+          class="bp-validation-btn bp-validation-comment"
+        >
+          ✏️ J'ai une modification ou un commentaire
+        </button>
+
+      </div>
+
+      <div class="bp-comment-area">
+
+        <label class="bp-comment-label">
+          Votre demande de modification
+        </label>
+
+        <div class="bp-comment-help">
+          Décrivez précisément ce que vous souhaitez modifier, ajouter ou supprimer
+          dans cette section.
+        </div>
+
+        <textarea
+          class="bp-comment-textarea"
+          placeholder="Écrivez votre commentaire ou votre demande de modification ici..."
+        ></textarea>
+
+        <div class="bp-comment-error">
+          Merci d'indiquer votre demande avant de l'enregistrer.
+        </div>
+
+        <button
+          type="button"
+          class="bp-validation-btn bp-save-comment"
+        >
+          ✓ Enregistrer ma modification
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="bp-validation-result">
+
+      <div class="bp-validation-label">
+        Section complétée
+      </div>
+
+      <div class="bp-result-header">
+
+        <div class="bp-result-check">
+          ✓
+        </div>
+
+        <div class="bp-result-title">
+          Section validée
+        </div>
+
+      </div>
+
+      <div class="bp-result-comment"></div>
+
+      <button
+        type="button"
+        class="bp-edit-choice"
+      >
+        Modifier mon choix
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+
+<div id="bp-final-validation-template" style="display:none;">
+
+  <div class="bp-final-validation">
+
+    <div class="bp-final-content">
+
+      <div class="bp-final-label">
+        Validation finale
+      </div>
+
+      <h2 class="bp-final-title">
+        Validez définitivement votre retour
+      </h2>
+
+      <p class="bp-final-intro">
+        Avant de transmettre votre Blueprint à notre équipe, vous devez avoir
+        validé ou commenté chacune des 9 sections ci-dessus.
+      </p>
+
+      <div class="bp-final-progress">
+
+        <div class="bp-final-progress-top">
+
+          <div class="bp-final-progress-text">
+            Progression de votre validation
+          </div>
+
+          <div class="bp-final-progress-count">
+            0 / 9
+          </div>
+
+        </div>
+
+        <div class="bp-final-progress-bar">
+          <div class="bp-final-progress-fill"></div>
+        </div>
+
+      </div>
+
+
+      <ul class="bp-final-list">
+
+        <li class="bp-final-item" data-summary-section="bp-section-01">
+          <div class="bp-final-item-left">
+            <span class="bp-final-icon">○</span>
+            <span class="bp-final-section-name">Positionnement</span>
+          </div>
+          <span class="bp-final-status">À valider</span>
+        </li>
+
+        <li class="bp-final-item" data-summary-section="bp-section-02">
+          <div class="bp-final-item-left">
+            <span class="bp-final-icon">○</span>
+            <span class="bp-final-section-name">Client cible</span>
+          </div>
+          <span class="bp-final-status">À valider</span>
+        </li>
+
+        <li class="bp-final-item" data-summary-section="bp-section-03">
+          <div class="bp-final-item-left">
+            <span class="bp-final-icon">○</span>
+            <span class="bp-final-section-name">Objectifs du site</span>
+          </div>
+          <span class="bp-final-status">À valider</span>
+        </li>
+
+        <li class="bp-final-item" data-summary-section="bp-section-04">
+          <div class="bp-final-item-left">
+            <span class="bp-final-icon">○</span>
+            <span class="bp-final-section-name">Arborescence</span>
+          </div>
+          <span class="bp-final-status">À valider</span>
+        </li>
+
+        <li class="bp-final-item" data-summary-section="bp-section-05">
+          <div class="bp-final-item-left">
+            <span class="bp-final-icon">○</span>
+            <span class="bp-final-section-name">Cocon sémantique</span>
+          </div>
+          <span class="bp-final-status">À valider</span>
+        </li>
+
+        <li class="bp-final-item" data-summary-section="bp-section-06">
+          <div class="bp-final-item-left">
+            <span class="bp-final-icon">○</span>
+            <span class="bp-final-section-name">Tunnel de conversion</span>
+          </div>
+          <span class="bp-final-status">À valider</span>
+        </li>
+
+        <li class="bp-final-item" data-summary-section="bp-section-07">
+          <div class="bp-final-item-left">
+            <span class="bp-final-icon">○</span>
+            <span class="bp-final-section-name">Leviers de croissance</span>
+          </div>
+          <span class="bp-final-status">À valider</span>
+        </li>
+
+        <li class="bp-final-item" data-summary-section="bp-section-08">
+          <div class="bp-final-item-left">
+            <span class="bp-final-icon">○</span>
+            <span class="bp-final-section-name">Direction visuelle</span>
+          </div>
+          <span class="bp-final-status">À valider</span>
+        </li>
+
+        <li class="bp-final-item" data-summary-section="bp-section-09">
+          <div class="bp-final-item-left">
+            <span class="bp-final-icon">○</span>
+            <span class="bp-final-section-name">Articles de blog</span>
+          </div>
+          <span class="bp-final-status">À valider</span>
+        </li>
+
+      </ul>
+
+
+      <div class="bp-final-warning">
+        Il reste 9 sections à valider avant de pouvoir transmettre votre retour.
+      </div>
+
+      <div class="bp-final-success-message">
+        ✓ Toutes les sections ont été complétées. Vous pouvez maintenant confirmer
+        et transmettre votre retour.
+      </div>
+
+
+      <div class="bp-final-confirmation">
+
+        <label class="bp-final-checkbox-row">
+
+          <input
+            type="checkbox"
+            class="bp-final-checkbox"
+            disabled
+          >
+
+          <span class="bp-final-checkbox-text">
+            Je confirme avoir relu l'intégralité du Blueprint ainsi que mes
+            éventuels commentaires et demandes de modification. Je confirme que
+            le Blueprint et les retours formulés ci-dessus constituent les
+            instructions de référence à prendre en compte pour la conception
+            de mon site.
+          </span>
+
+        </label>
+
+        <div class="bp-final-reference-note">
+          La conception de votre site sera réalisée sur la base du Blueprint
+          et des demandes de modification que vous validez ici. Toute demande
+          majeure formulée après cette validation et nécessitant de revenir sur
+          un travail déjà réalisé pourra entraîner une facturation complémentaire.
+        </div>
+
+        <button
+          type="button"
+          class="bp-final-submit"
+          disabled
+        >
+          VALIDER ET TRANSMETTRE MON RETOUR
+        </button>
+
+        <div class="bp-transmission-error">
+          Une erreur est survenue pendant la transmission de votre retour.
+          Merci de réessayer dans quelques instants.
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="bp-transmission-success">
+
+      <div class="bp-transmission-success-icon">
+        ✓
+      </div>
+
+      <div class="bp-transmission-success-title">
+        Votre retour a bien été transmis !
+      </div>
+
+      <div class="bp-transmission-success-text">
+        Merci pour votre validation. Votre Blueprint ainsi que l'ensemble de
+        vos commentaires et demandes de modification ont bien été transmis à
+        notre équipe.
+        <br><br>
+        Nous allons maintenant préparer votre cahier des charges et reviendrons
+        rapidement vers vous pour la suite de votre projet.
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const BLUEPRINT_ID = "6b118056860e54b89d0798a1";
+
+  const CLIENT_EMAIL =
+    "contact@douceintendance.fr";
+
+  const WEBHOOK_URL =
+    "https://hook.eu2.make.com/pm0msu9nua1val6ysvda71aqniu0h8fa";
+
+  const sections =
+    document.querySelectorAll('[id^="bp-section-"]');
+
+  const template =
+    document.querySelector("#bp-validation-template");
+
+  const finalTemplate =
+    document.querySelector("#bp-final-validation-template");
+
+  const blueprintResponses = {};
+
+  const sectionNames = {
+    "bp-section-01": "Positionnement",
+    "bp-section-02": "Client cible",
+    "bp-section-03": "Objectifs du site",
+    "bp-section-04": "Arborescence",
+    "bp-section-05": "Cocon sémantique",
+    "bp-section-06": "Tunnel de conversion",
+    "bp-section-07": "Leviers de croissance",
+    "bp-section-08": "Direction visuelle",
+    "bp-section-09": "Articles de blog"
+  };
+
+
+  if (!template || !finalTemplate) {
+    console.log("Template de validation introuvable");
+    return;
+  }
+
+
+  const finalValidation =
+    finalTemplate.firstElementChild.cloneNode(true);
+
+  document.body.appendChild(finalValidation);
+
+
+  const finalContent =
+    finalValidation.querySelector(".bp-final-content");
+
+  const transmissionSuccess =
+    finalValidation.querySelector(".bp-transmission-success");
+
+  const transmissionError =
+    finalValidation.querySelector(".bp-transmission-error");
+
+  const progressCount =
+    finalValidation.querySelector(".bp-final-progress-count");
+
+  const progressFill =
+    finalValidation.querySelector(".bp-final-progress-fill");
+
+  const finalWarning =
+    finalValidation.querySelector(".bp-final-warning");
+
+  const finalSuccessMessage =
+    finalValidation.querySelector(".bp-final-success-message");
+
+  const finalConfirmation =
+    finalValidation.querySelector(".bp-final-confirmation");
+
+  const finalCheckbox =
+    finalValidation.querySelector(".bp-final-checkbox");
+
+  const finalSubmit =
+    finalValidation.querySelector(".bp-final-submit");
+
+
+  function updateFinalValidation() {
+
+    let completedCount = 0;
+
+    Object.keys(sectionNames).forEach(function (sectionId) {
+
+      const summaryItem =
+        finalValidation.querySelector(
+          '[data-summary-section="' + sectionId + '"]'
+        );
+
+      if (!summaryItem) {
+        return;
+      }
+
+      const icon =
+        summaryItem.querySelector(".bp-final-icon");
+
+      const status =
+        summaryItem.querySelector(".bp-final-status");
+
+      const response =
+        blueprintResponses[sectionId];
+
+
+      if (response) {
+
+        completedCount++;
+
+        summaryItem.classList.add("bp-item-completed");
+
+        icon.textContent = "✓";
+
+        if (response.status === "comment") {
+          status.textContent = "Modification enregistrée";
+        } else {
+          status.textContent = "Validé";
+        }
+
+      } else {
+
+        summaryItem.classList.remove("bp-item-completed");
+
+        icon.textContent = "○";
+        status.textContent = "À valider";
+
+      }
+
+    });
+
+
+    progressCount.textContent =
+      completedCount + " / 9";
+
+    progressFill.style.width =
+      ((completedCount / 9) * 100) + "%";
+
+
+    if (completedCount === 9) {
+
+      finalValidation.classList.add("bp-final-ready");
+
+      finalWarning.style.display = "none";
+      finalSuccessMessage.style.display = "block";
+
+      finalConfirmation.classList.add(
+        "bp-confirmation-enabled"
+      );
+
+      finalCheckbox.disabled = false;
+
+    } else {
+
+      finalValidation.classList.remove("bp-final-ready");
+
+      finalSuccessMessage.style.display = "none";
+      finalWarning.style.display = "block";
+
+      const remaining = 9 - completedCount;
+
+      if (remaining === 1) {
+        finalWarning.textContent =
+          "Il reste 1 section à valider avant de pouvoir transmettre votre retour.";
+      } else {
+        finalWarning.textContent =
+          "Il reste " +
+          remaining +
+          " sections à valider avant de pouvoir transmettre votre retour.";
+      }
+
+      finalConfirmation.classList.remove(
+        "bp-confirmation-enabled"
+      );
+
+      finalCheckbox.checked = false;
+      finalCheckbox.disabled = true;
+
+      finalSubmit.disabled = true;
+      finalSubmit.classList.remove("bp-submit-enabled");
+
+    }
+
+  }
+
+
+  finalCheckbox.addEventListener("change", function () {
+
+    if (
+      Object.keys(blueprintResponses).length === 9 &&
+      finalCheckbox.checked
+    ) {
+
+      finalSubmit.disabled = false;
+      finalSubmit.classList.add("bp-submit-enabled");
+
+    } else {
+
+      finalSubmit.disabled = true;
+      finalSubmit.classList.remove("bp-submit-enabled");
+
+    }
+
+  });
+
+
+  finalSubmit.addEventListener("click", async function () {
+
+    if (
+      finalSubmit.disabled ||
+      Object.keys(blueprintResponses).length !== 9 ||
+      !finalCheckbox.checked
+    ) {
+      return;
+    }
+
+
+    transmissionError.style.display = "none";
+
+    finalSubmit.disabled = true;
+    finalSubmit.classList.remove("bp-submit-enabled");
+    finalSubmit.textContent = "TRANSMISSION EN COURS...";
+
+
+    /*
+      PAYLOAD PLAT POUR MAKE
+
+      Une validation = un seul bundle.
+      Plus besoin d'Iterator dans Make.
+    */
+
+    const payload = {
+
+      event_type: "final_validation",
+
+      blueprint_id: BLUEPRINT_ID,
+      email_client: CLIENT_EMAIL,
+
+      section_01_status:
+        blueprintResponses["bp-section-01"].status,
+
+      section_01_comment:
+        blueprintResponses["bp-section-01"].comment,
+
+      section_02_status:
+        blueprintResponses["bp-section-02"].status,
+
+      section_02_comment:
+        blueprintResponses["bp-section-02"].comment,
+
+      section_03_status:
+        blueprintResponses["bp-section-03"].status,
+
+      section_03_comment:
+        blueprintResponses["bp-section-03"].comment,
+
+      section_04_status:
+        blueprintResponses["bp-section-04"].status,
+
+      section_04_comment:
+        blueprintResponses["bp-section-04"].comment,
+
+      section_05_status:
+        blueprintResponses["bp-section-05"].status,
+
+      section_05_comment:
+        blueprintResponses["bp-section-05"].comment,
+
+      section_06_status:
+        blueprintResponses["bp-section-06"].status,
+
+      section_06_comment:
+        blueprintResponses["bp-section-06"].comment,
+
+      section_07_status:
+        blueprintResponses["bp-section-07"].status,
+
+      section_07_comment:
+        blueprintResponses["bp-section-07"].comment,
+
+      section_08_status:
+        blueprintResponses["bp-section-08"].status,
+
+      section_08_comment:
+        blueprintResponses["bp-section-08"].comment,
+
+      section_09_status:
+        blueprintResponses["bp-section-09"].status,
+
+      section_09_comment:
+        blueprintResponses["bp-section-09"].comment
+
+    };
+
+
+    console.log(
+      "Transmission du Blueprint :",
+      payload
+    );
+
+
+    try {
+
+      const response = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+
+      if (!response.ok) {
+        throw new Error(
+          "Erreur HTTP : " + response.status
+        );
+      }
+
+
+      finalContent.style.display = "none";
+      transmissionSuccess.style.display = "block";
+
+      finalValidation.classList.add("bp-final-ready");
+
+      window.scrollTo({
+        top:
+          finalValidation.getBoundingClientRect().top +
+          window.pageYOffset -
+          30,
+        behavior: "smooth"
+      });
+
+
+    } catch (error) {
+
+      console.error(
+        "Erreur transmission Blueprint :",
+        error
+      );
+
+      transmissionError.style.display = "block";
+
+      finalSubmit.disabled = false;
+      finalSubmit.classList.add("bp-submit-enabled");
+      finalSubmit.textContent =
+        "RÉESSAYER LA TRANSMISSION";
+
+    }
+
+  });
+
+
+  sections.forEach(function (section) {
+
+    const validationBox =
+      template.firstElementChild.cloneNode(true);
+
+    const sectionId =
+      section.id;
+
+    validationBox.setAttribute(
+      "data-section-id",
+      sectionId
+    );
+
+    section.appendChild(validationBox);
+
+
+    const pendingArea =
+      validationBox.querySelector(".bp-validation-pending");
+
+    const resultArea =
+      validationBox.querySelector(".bp-validation-result");
+
+    const approveButton =
+      validationBox.querySelector(".bp-validation-approve");
+
+    const commentButton =
+      validationBox.querySelector(".bp-validation-comment");
+
+    const commentArea =
+      validationBox.querySelector(".bp-comment-area");
+
+    const textarea =
+      validationBox.querySelector(".bp-comment-textarea");
+
+    const commentError =
+      validationBox.querySelector(".bp-comment-error");
+
+    const saveCommentButton =
+      validationBox.querySelector(".bp-save-comment");
+
+    const resultTitle =
+      validationBox.querySelector(".bp-result-title");
+
+    const resultComment =
+      validationBox.querySelector(".bp-result-comment");
+
+    const editButton =
+      validationBox.querySelector(".bp-edit-choice");
+
+
+    approveButton.addEventListener("click", function () {
+
+      blueprintResponses[sectionId] = {
+        section_id: sectionId,
+        section_name: sectionNames[sectionId] || sectionId,
+        status: "validated",
+        comment: ""
+      };
+
+      validationBox.classList.add("bp-completed");
+
+      pendingArea.style.display = "none";
+      resultArea.style.display = "block";
+
+      resultTitle.textContent = "Section validée";
+
+      resultComment.textContent = "";
+      resultComment.style.display = "none";
+
+      updateFinalValidation();
+
+    });
+
+
+    commentButton.addEventListener("click", function () {
+
+      commentArea.style.display = "block";
+      commentError.style.display = "none";
+      textarea.focus();
+
+    });
+
+
+    saveCommentButton.addEventListener("click", function () {
+
+      const comment = textarea.value.trim();
+
+      if (comment === "") {
+
+        commentError.style.display = "block";
+        textarea.focus();
+        return;
+
+      }
+
+      commentError.style.display = "none";
+
+      blueprintResponses[sectionId] = {
+        section_id: sectionId,
+        section_name: sectionNames[sectionId] || sectionId,
+        status: "comment",
+        comment: comment
+      };
+
+      validationBox.classList.add("bp-completed");
+
+      pendingArea.style.display = "none";
+      resultArea.style.display = "block";
+
+      resultTitle.textContent =
+        "Modification enregistrée";
+
+      resultComment.textContent = comment;
+      resultComment.style.display = "block";
+
+      updateFinalValidation();
+
+    });
+
+
+    editButton.addEventListener("click", function () {
+
+      const previousResponse =
+        blueprintResponses[sectionId];
+
+      validationBox.classList.remove("bp-completed");
+
+      resultArea.style.display = "none";
+      pendingArea.style.display = "block";
+
+      commentError.style.display = "none";
+
+
+      if (
+        previousResponse &&
+        previousResponse.status === "comment"
+      ) {
+
+        textarea.value =
+          previousResponse.comment || "";
+
+        commentArea.style.display = "block";
+
+      } else {
+
+        textarea.value = "";
+        commentArea.style.display = "none";
+
+      }
+
+
+      delete blueprintResponses[sectionId];
+
+      updateFinalValidation();
+
+    });
+
+  });
+
+
+  updateFinalValidation();
+
+});
+</script>
+
+</body>
+</html>
