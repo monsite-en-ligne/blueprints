@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blueprint Stratégique — L'Essence des Lieux</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --violine: #5C3253;
+    --mauve: #B28CAB;
+    --dore: #C5A270;
+    --ivoire: #FDF9F3;
+    --texte: #2D1F2B;
+    --gris-clair: #888;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--ivoire);
+    color: var(--texte);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  /* ── COUVERTURE ── */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #2a0f26 0%, #5C3253 50%, #3a1f38 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, rgba(197,162,112,0.12) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 80%, rgba(178,140,171,0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .cover-ornament {
+    width: 60px;
+    height: 1px;
+    background: var(--dore);
+    margin: 0 auto 32px;
+  }
+  .cover-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dore);
+    margin-bottom: 24px;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 68px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+  }
+  .cover-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 48px;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .cover-meta-item {
+    text-align: center;
+  }
+  .cover-meta-item .meta-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dore);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .cover-meta-item .meta-value {
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+  .cover-ornament-bottom {
+    width: 60px;
+    height: 1px;
+    background: var(--dore);
+    margin: 48px auto 0;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 80px 60px;
+    page-break-inside: avoid;
+  }
+  section:nth-child(even) {
+    background: #fff;
+  }
+
+  .section-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dore);
+    background: rgba(197,162,112,0.1);
+    border: 1px solid rgba(197,162,112,0.3);
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--violine);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .section-subtitle {
+    font-size: 15px;
+    color: var(--gris-clair);
+    margin-bottom: 48px;
+    font-style: italic;
+  }
+
+  /* ── CARDS ── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border: 1px solid rgba(92,50,83,0.07);
+  }
+  section:nth-child(even) .card {
+    background: var(--ivoire);
+  }
+  .card-icon {
+    font-size: 22px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--violine);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .card p, .card li {
+    font-size: 14px;
+    color: #4a3a47;
+    line-height: 1.7;
+  }
+  .card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .card ul li {
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+  .card ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--dore);
+    font-size: 12px;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: linear-gradient(135deg, var(--violine) 0%, #3d1f38 100%);
+    border-radius: 16px;
+    padding: 40px 48px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .highlight-box::after {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: rgba(197,162,112,0.08);
+  }
+  .highlight-box p {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #fff;
+    font-style: italic;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+  }
+  .highlight-box .highlight-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dore);
+    margin-bottom: 12px;
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+  }
+
+  /* ── PILIERS ── */
+  .pilier-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-left: 3px solid var(--dore);
+  }
+  section:nth-child(even) .pilier-card {
+    background: var(--ivoire);
+  }
+
+  /* ── TABLEAU ── */
+  .table-wrapper {
+    overflow-x: auto;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    font-size: 14px;
+  }
+  thead tr {
+    background: var(--violine);
+  }
+  thead th {
+    color: #fff;
+    font-weight: 600;
+    padding: 16px 20px;
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  tbody tr {
+    border-bottom: 1px solid rgba(92,50,83,0.07);
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(253,249,243,0.8); }
+  tbody td {
+    padding: 14px 20px;
+    color: #4a3a47;
+    vertical-align: top;
+  }
+  tbody td:first-child {
+    font-weight: 600;
+    color: var(--violine);
+  }
+
+  /* ── BADGES SEO ── */
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .badge-fort { background: rgba(92,50,83,0.12); color: var(--violine); }
+  .badge-moyen { background: rgba(197,162,112,0.18); color: #8a6a3a; }
+  .badge-faible { background: rgba(178,140,171,0.18); color: #6b4e68; }
+  .badge-prioritaire { background: rgba(92,50,83,0.12); color: var(--violine); }
+
+  /* ── TUNNEL ── */
+  .tunnel-steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 0;
+    position: relative;
+  }
+  .tunnel-step {
+    padding: 32px 24px;
+    background: #fff;
+    border-radius: 0;
+    position: relative;
+    border-right: 1px solid rgba(92,50,83,0.08);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  .tunnel-step:first-child { border-radius: 14px 0 0 14px; }
+  .tunnel-step:last-child { border-radius: 0 14px 14px 0; border-right: none; }
+  .tunnel-step-num {
+    font-size: 36px;
+    font-weight: 700;
+    color: rgba(197,162,112,0.3);
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 8px;
+  }
+  .tunnel-step h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--violine);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .tunnel-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dore);
+    margin-bottom: 4px;
+    display: block;
+  }
+  .tunnel-value {
+    font-size: 13px;
+    color: #4a3a47;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .tunnel-cta {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--violine);
+    padding: 8px 16px;
+    border-radius: 20px;
+    margin-top: 8px;
+  }
+
+  /* ── COCON ── */
+  .cluster-block {
+    background: #fff;
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin-bottom: 24px;
+  }
+  section:nth-child(even) .cluster-block {
+    background: var(--ivoire);
+  }
+  .cluster-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--violine);
+    margin-bottom: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cluster-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .cluster-tag {
+    background: rgba(92,50,83,0.07);
+    color: var(--violine);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .maillage-block {
+    background: #fff;
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  section:nth-child(even) .maillage-block {
+    background: var(--ivoire);
+  }
+  .maillage-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--violine);
+    margin-bottom: 20px;
+  }
+  .maillage-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(92,50,83,0.07);
+    flex-wrap: wrap;
+  }
+  .maillage-row:last-child { border-bottom: none; }
+  .maillage-source {
+    font-weight: 600;
+    color: var(--violine);
+    font-size: 14px;
+    min-width: 160px;
+    flex-shrink: 0;
+  }
+  .maillage-arrow {
+    color: var(--dore);
+    font-size: 16px;
+    flex-shrink: 0;
+    line-height: 1.6;
+  }
+  .maillage-targets {
+    font-size: 14px;
+    color: #4a3a47;
+    flex: 1;
+    line-height: 1.6;
+  }
+
+  /* ── COULEURS ── */
+  .palette-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 32px;
+  }
+  .palette-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .palette-swatch {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  }
+  .palette-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texte);
+    text-align: center;
+  }
+  .palette-hex {
+    font-size: 11px;
+    color: var(--gris-clair);
+    text-align: center;
+    font-family: monospace;
+  }
+
+  /* ── OBJECTIFS ── */
+  .objectif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(92,50,83,0.07);
+  }
+  .objectif-item:last-child { border-bottom: none; }
+  .objectif-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: rgba(197,162,112,0.4);
+    min-width: 48px;
+    line-height: 1.1;
+  }
+  .objectif-content h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--violine);
+    margin-bottom: 4px;
+  }
+  .objectif-content p {
+    font-size: 14px;
+    color: #4a3a47;
+  }
+
+  /* ── BLOG ── */
+  .blog-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border: 1px solid rgba(92,50,83,0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  section:nth-child(even) .blog-card {
+    background: var(--ivoire);
+  }
+  .blog-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--violine);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .blog-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .blog-cluster {
+    font-size: 12px;
+    color: var(--mauve);
+    font-weight: 500;
+  }
+  .blog-intention {
+    font-size: 12px;
+    color: #888;
+    font-style: italic;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--violine);
+    padding: 40px 60px;
+    text-align: center;
+  }
+  footer p {
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  footer strong {
+    color: var(--dore);
+    font-size: 15px;
+    display: block;
+    margin-bottom: 8px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .cover h1 { font-size: 38px; }
+    .cover-tagline { font-size: 16px; }
+    .cover-meta { gap: 20px; }
+    section { padding: 48px 24px; }
+    h2.section-title { font-size: 26px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .tunnel-steps { grid-template-columns: 1fr; }
+    .tunnel-step:first-child { border-radius: 14px 14px 0 0; }
+    .tunnel-step:last-child { border-radius: 0 0 14px 14px; border-right: none; border-top: 1px solid rgba(92,50,83,0.08); }
+    .tunnel-step { border-right: none; border-bottom: 1px solid rgba(92,50,83,0.08); }
+    .highlight-box { padding: 28px 24px; }
+    .highlight-box p { font-size: 18px; }
+    .table-wrapper { overflow-x: auto; }
+    footer { padding: 32px 24px; }
+    .maillage-row { flex-direction: column; gap: 6px; }
+    .maillage-source { min-width: unset; }
+  }
+
+  @media print {
+    section { page-break-inside: avoid; }
+    .cover { min-height: auto; padding: 60px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════ COUVERTURE ══════════════════════ -->
+<div class="cover">
+  <div class="cover-ornament"></div>
+  <p class="cover-label">Blueprint Stratégique — Document confidentiel</p>
+  <h1>L'Essence des Lieux</h1>
+  <p class="cover-tagline">Chaque lieu a son essence, nous en prenons soin.</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <span class="meta-label">Cliente</span>
+      <span class="meta-value">Nelly Thenet</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="meta-label">Secteur</span>
+      <span class="meta-value">Conciergerie LCD</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="meta-label">Territoire</span>
+      <span class="meta-value">Beaujolais · Villefranche-sur-Saône</span>
+    </div>
+  </div>
+  <div class="cover-ornament-bottom"></div>
+</div>
+
+<!-- ══════════════════════ 01 — POSITIONNEMENT ══════════════════════ -->
+<section id="bp-section-01">
+  <div class="section-badge">01</div>
+  <h2 class="section-title">Positionnement</h2>
+  <p class="section-subtitle">L'identité stratégique de L'Essence des Lieux</p>
+
+  <div class="highlight-box">
+    <span class="highlight-label">Promesse de valeur principale</span>
+    <p>Une conciergerie à taille humaine au cœur du Beaujolais, qui prend soin de votre logement comme s'il était le sien — pour que vous louiez en toute sérénité, sans rien sacrifier à l'élégance.</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom: 40px;">
+    <div class="card">
+      <span class="card-icon">🧭</span>
+      <h3>Ligne directrice de communication</h3>
+      <p>Accompagnement local haut de gamme, ancré dans le territoire beaujolais, porté par une relation humaine et de confiance avec chaque propriétaire.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">✍️</span>
+      <h3>Ton éditorial</h3>
+      <p><strong>Élégant · Bienveillant · Authentique</strong><br>Un discours chaleureux et raffiné, qui rassure sans être austère, inspire sans être inaccessible — comme une hôtesse qui accueille avec soin et discernement.</p>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:22px; color:var(--violine); margin-bottom:24px;">Piliers de différenciation</h3>
+  <div class="grid-2">
+    <div class="pilier-card">
+      <h3>Une approche ultra-personnalisée</h3>
+      <p>Pas de gestion en masse : chaque bien est traité avec une attention singulière, à l'image du propriétaire qui le confie.</p>
+    </div>
+    <div class="pilier-card">
+      <h3>L'art du détail et des petites attentions</h3>
+      <p>Des attentions de bienvenue, un livret d'accueil numérique offert, une mise en valeur soignée — pour que chaque séjour soit mémorable.</p>
+    </div>
+    <div class="pilier-card">
+      <h3>Ancrage local et valorisation du territoire</h3>
+      <p>Implantée en Beaujolais, L'Essence des Lieux fait vivre aux voyageurs une expérience authentique, au-delà du simple hébergement.</p>
+    </div>
+    <div class="pilier-card">
+      <h3>Transparence et relation de confiance</h3>
+      <p>Communication ouverte, accompagnement personnalisé et aucun frais caché à la mise en service — une promesse claire dès le premier échange.</p>
+    </div>
+    <div class="pilier-card" style="grid-column: 1 / -1;">
+      <h3>Une fondatrice engagée et identifiable</h3>
+      <p>Nelly est le visage de la conciergerie : son parcours, ses valeurs et son implication personnelle constituent un gage de sérieux et de proximité rare sur ce marché.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 02 — CLIENT CIBLE ══════════════════════ -->
+<section id="bp-section-02">
+  <div class="section-badge">02</div>
+  <h2 class="section-title">Client cible</h2>
+  <p class="section-subtitle">Comprendre le propriétaire que L'Essence des Lieux souhaite accompagner</p>
+
+  <div class="grid-2" style="margin-bottom: 24px;">
+    <div class="card">
+      <span class="card-icon">👤</span>
+      <h3>Profil type</h3>
+      <ul>
+        <li>35 – 65 ans, propriétaire actif ou investisseur local</li>
+        <li>Réside dans le Beaujolais ou ses alentours (Villefranche, Belleville…)</li>
+        <li>Possède 1 à 3 biens (résidence secondaire, gîte, appartement)</li>
+        <li>Manque de temps ou ne souhaite pas gérer au quotidien</li>
+        <li>Sensible à la qualité, à l'image de son bien et à la confiance</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="card-icon">💡</span>
+      <h3>Motivations principales</h3>
+      <ul>
+        <li>Générer des revenus complémentaires sans contrainte</li>
+        <li>Protéger et valoriser son patrimoine immobilier</li>
+        <li>Déléguer en toute confiance à un interlocuteur de proximité</li>
+        <li>Offrir une belle expérience aux voyageurs</li>
+        <li>Profiter d'un service complet, sans en gérer chaque aspect</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <span class="card-icon">🛡️</span>
+      <h3>Freins et objections</h3>
+      <ul>
+        <li>Peur de confier son bien à un inconnu</li>
+        <li>Crainte de perdre le contrôle sur les réservations</li>
+        <li>Incertitude sur le niveau de service réel</li>
+        <li>Méfiance envers les commissions ou frais cachés</li>
+        <li>Préférence possible pour une grande plateforme connue</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="card-icon">✅</span>
+      <h3>Critères de décision</h3>
+      <ul>
+        <li>Proximité géographique et connaissance du territoire</li>
+        <li>Transparence sur les prestations et les conditions</li>
+        <li>Qualité des preuves sociales (avis, réalisations)</li>
+        <li>Sentiment de confiance dès le premier contact</li>
+        <li>Réactivité et disponibilité de l'interlocuteur</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 03 — OBJECTIFS DU SITE ══════════════════════ -->
+<section id="bp-section-03">
+  <div class="section-badge">03</div>
+  <h2 class="section-title">Objectifs du site</h2>
+  <p class="section-subtitle">Les priorités stratégiques du site, dans l'ordre d'importance</p>
+
+  <div class="card" style="max-width: 860px; margin: 0 auto;">
+    <div class="objectif-item">
+      <span class="objectif-num">01</span>
+      <div class="objectif-content">
+        <h3>Génération de leads propriétaires</h3>
+        <p>Inciter les propriétaires à prendre contact via un formulaire qualifiant ou une demande de rendez-vous personnalisé.</p>
+      </div>
+    </div>
+    <div class="objectif-item">
+      <span class="objectif-num">02</span>
+      <div class="objectif-content">
+        <h3>Réassurance et instauration de confiance</h3>
+        <p>Faire ressentir dès la première visite le professionnalisme, la bienveillance et l'engagement personnel de Nelly.</p>
+      </div>
+    </div>
+    <div class="objectif-item">
+      <span class="objectif-num">03</span>
+      <div class="objectif-content">
+        <h3>SEO local — Beaujolais & Villefranche-sur-Saône</h3>
+        <p>Être visible sur les recherches de propriétaires cherchant une conciergerie LCD dans le secteur géographique ciblé.</p>
+      </div>
+    </div>
+    <div class="objectif-item">
+      <span class="objectif-num">04</span>
+      <div class="objectif-content">
+        <h3>Prise de rendez-vous</h3>
+        <p>Proposer une étape de contact simple et engageante pour déclencher l'échange (formulaire + futur agenda en ligne).</p>
+      </div>
+    </div>
+    <div class="objectif-item">
+      <span class="objectif-num">05</span>
+      <div class="objectif-content">
+        <h3>Notoriété et ancrage territorial</h3>
+        <p>Affirmer l'identité locale de L'Essence des Lieux et construire une image de référence en Beaujolais.</p>
+      </div>
+    </div>
+    <div class="objectif-item">
+      <span class="objectif-num">06</span>
+      <div class="objectif-content">
+        <h3>Nurturing et fidélisation</h3>
+        <p>Préparer les bases d'une relation continue via le blog et une future newsletter pour entretenir la relation avec les prospects.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 04 — ARBORESCENCE ══════════════════════ -->
+<section id="bp-section-04">
+  <div class="section-badge">04</div>
+  <h2 class="section-title">Arborescence du site</h2>
+  <p class="section-subtitle">Structure recommandée — une offre globale, pas une page par service</p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Page</th>
+          <th>Framework rédactionnel</th>
+          <th>Mot-clé principal</th>
+          <th>Potentiel SEO</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Accueil</td>
+          <td>AIDA — Attirer, susciter l'intérêt, désir, action</td>
+          <td>conciergerie location courte durée Villefranche-sur-Saône</td>
+          <td><span class="badge badge-fort">Fort</span></td>
+        </tr>
+        <tr>
+          <td>Nos prestations</td>
+          <td>PAS — Problème, Agitation, Solution</td>
+          <td>conciergerie Airbnb Beaujolais prestations</td>
+          <td><span class="badge badge-fort">Fort</span></td>
+        </tr>
+        <tr>
+          <td>À propos</td>
+          <td>BAB — Before, After, Bridge</td>
+          <td>conciergerie locale Beaujolais fondatrice</td>
+          <td><span class="badge badge-moyen">Moyen</span></td>
+        </tr>
+        <tr>
+          <td>Nos logements <em>(masquée au lancement)</em></td>
+          <td>AIDA — Mise en valeur des biens</td>
+          <td>location courte durée Beaujolais logements</td>
+          <td><span class="badge badge-moyen">Moyen</span></td>
+        </tr>
+        <tr>
+          <td>Page locale — Villefranche-sur-Saône</td>
+          <td>PAS — Problème local, solution concrète</td>
+          <td>conciergerie Airbnb Villefranche-sur-Saône</td>
+          <td><span class="badge badge-fort">Fort</span></td>
+        </tr>
+        <tr>
+          <td>Page locale — Belleville-en-Beaujolais</td>
+          <td>PAS — Ancrage géographique secondaire</td>
+          <td>conciergerie location courte durée Belleville Beaujolais</td>
+          <td><span class="badge badge-moyen">Moyen</span></td>
+        </tr>
+        <tr>
+          <td>Blog</td>
+          <td>Éditorial — Cluster thématique</td>
+          <td>location courte durée Beaujolais conseils</td>
+          <td><span class="badge badge-fort">Fort</span></td>
+        </tr>
+        <tr>
+          <td>Contact</td>
+          <td>AIDA — Formulaire qualifiant</td>
+          <td>conciergerie Beaujolais contact propriétaire</td>
+          <td><span class="badge badge-faible">Faible</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════ 05 — COCON SÉMANTIQUE ══════════════════════ -->
+<section id="bp-section-05">
+  <div class="section-badge">05</div>
+  <h2 class="section-title">Cocon sémantique</h2>
+  <p class="section-subtitle">Clusters thématiques et logique de maillage interne</p>
+
+  <div class="cluster-block">
+    <h3>🏡 Cluster 1 — Intendance locative & optimisation</h3>
+    <div class="cluster-tags">
+      <span class="cluster-tag">Accueil (page principale)</span>
+      <span class="cluster-tag">Nos prestations</span>
+      <span class="cluster-tag">Page locale Villefranche</span>
+      <span class="cluster-tag">Page locale Belleville</span>
+      <span class="cluster-tag">Blog : conseils LCD & rentabilité</span>
+    </div>
+    <p style="font-size:14px; color:#4a3a47;">Ce cluster cible les propriétaires en phase de réflexion ou de comparaison. Il répond aux questions pratiques sur l'intendance, la mise en location et l'optimisation des revenus.</p>
+  </div>
+
+  <div class="cluster-block">
+    <h3>🌿 Cluster 2 — Territoire, expérience & authenticité</h3>
+    <div class="cluster-tags">
+      <span class="cluster-tag">À propos</span>
+      <span class="cluster-tag">Nos logements</span>
+      <span class="cluster-tag">Blog : découvrir le Beaujolais</span>
+      <span class="cluster-tag">Blog : expériences voyageurs</span>
+    </div>
+    <p style="font-size:14px; color:#4a3a47;">Ce cluster valorise l'ancrage local, l'identité de la fondatrice et l'expérience proposée aux voyageurs. Il nourrit la confiance et renforce le différenciant territorial.</p>
+  </div>
+
+  <div class="maillage-block" style="margin-top: 32px;">
+    <h3>Logique de maillage interne</h3>
+    <div class="maillage-row">
+      <span class="maillage-source">Accueil</span>
+      <span class="maillage-arrow">→</span>
+      <span class="maillage-targets">Nos prestations · À propos · Page locale Villefranche · Contact</span>
+    </div>
+    <div class="maillage-row">
+      <span class="maillage-source">Nos prestations</span>
+      <span class="maillage-arrow">→</span>
+      <span class="maillage-targets">Contact · Pages locales · Articles blog (rentabilité, optimisation)</span>
+    </div>
+    <div class="maillage-row">
+      <span class="maillage-source">À propos</span>
+      <span class="maillage-arrow">→</span>
+      <span class="maillage-targets">Nos prestations · Contact · Articles blog (valeurs, territoire)</span>
+    </div>
+    <div class="maillage-row">
+      <span class="maillage-source">Pages locales</span>
+      <span class="maillage-arrow">→</span>
+      <span class="maillage-targets">Nos prestations · Contact · Articles blog locaux</span>
+    </div>
+    <div class="maillage-row">
+      <span class="maillage-source">Articles blog</span>
+      <span class="maillage-arrow">→</span>
+      <span class="maillage-targets">Nos prestations · Pages locales · Contact</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 06 — TUNNEL DE CONVERSION ══════════════════════ -->
+<section id="bp-section-06">
+  <div class="section-badge">06</div>
+  <h2 class="section-title">Tunnel de conversion</h2>
+  <p class="section-subtitle">Du premier contact jusqu'à la prise de rendez-vous</p>
+
+  <div class="tunnel-steps">
+    <div class="tunnel-step">
+      <div class="tunnel-step-num">01</div>
+      <h3>Découverte</h3>
+      <span class="tunnel-label">Source de trafic</span>
+      <p class="tunnel-value">Google (SEO local), bouche-à-oreille, réseaux sociaux</p>
+      <span class="tunnel-label">Page concernée</span>
+      <p class="tunnel-value">Accueil · Pages locales</p>
+      <span class="tunnel-cta">Découvrir l'Essence</span>
+    </div>
+    <div class="tunnel-step">
+      <div class="tunnel-step-num">02</div>
+      <h3>Intérêt</h3>
+      <span class="tunnel-label">Source de trafic</span>
+      <p class="tunnel-value">Navigation interne, articles blog, recherche directe</p>
+      <span class="tunnel-label">Page concernée</span>
+      <p class="tunnel-value">Nos prestations · Blog</p>
+      <span class="tunnel-cta">Voir les prestations</span>
+    </div>
+    <div class="tunnel-step">
+      <div class="tunnel-step-num">03</div>
+      <h3>Confiance</h3>
+      <span class="tunnel-label">Source de trafic</span>
+      <p class="tunnel-value">Maillage interne, recommandation, retour sur le site</p>
+      <span class="tunnel-label">Page concernée</span>
+      <p class="tunnel-value">À propos · Avis · Logements</p>
+      <span class="tunnel-cta">En savoir plus</span>
+    </div>
+    <div class="tunnel-step">
+      <div class="tunnel-step-num">04</div>
+      <h3>Conversion</h3>
+      <span class="tunnel-label">Source de trafic</span>
+      <p class="tunnel-value">CTA page prestation, pop-in lead magnet, footer</p>
+      <span class="tunnel-label">Page concernée</span>
+      <p class="tunnel-value">Contact · Formulaire qualifiant</p>
+      <span class="tunnel-cta">Échanger avec Nelly</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 07 — LEVIERS MARKETING ══════════════════════ -->
+<section id="bp-section-07">
+  <div class="section-badge">07</div>
+  <h2 class="section-title">Leviers marketing recommandés</h2>
+  <p class="section-subtitle">Les outils pour attirer, engager et convertir les propriétaires</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="card-icon">🎁</span>
+      <h3>Lead magnet</h3>
+      <p><strong>« Guide gratuit : 7 erreurs à éviter avant de mettre son logement en location courte durée en Beaujolais »</strong><br>Format PDF élégant, à l'image de la charte visuelle. Téléchargeable contre un email.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📅</span>
+      <h3>Prise de rendez-vous</h3>
+      <p>Intégration de <strong>Calendly</strong> (ou equivalent) dès que le numéro professionnel est disponible. En attendant, formulaire de contact qualifiant avec délai de réponse annoncé.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">⭐</span>
+      <h3>Preuve sociale</h3>
+      <p>Avis Google mis en avant sur l'accueil et la page prestations. À terme : témoignages propriétaires en vidéo courte ou citation encadrée, avec prénom et bien concerné.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📋</span>
+      <h3>Formulaire qualifiant</h3>
+      <p>Champs recommandés : Prénom · Email · Type de bien · Localisation · Statut (déjà en location / projet) · Message libre · Comment avez-vous connu L'Essence des Lieux ?</p>
+    </div>
+    <div class="card" style="grid-column: 1 / -1;">
+      <span class="card-icon">📨</span>
+      <h3>Newsletter — Angle éditorial</h3>
+      <p><strong>« La Lettre de l'Essence »</strong> — Une newsletter mensuelle douce et raffinée : tendances LCD en Beaujolais, conseils saisonniers pour les propriétaires, découvertes locales et coulisses de la conciergerie. Ton chaleureux, format court, identité visuelle cohérente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 08 — DIRECTION VISUELLE ══════════════════════ -->
+<section id="bp-section-08">
+  <div class="section-badge">08</div>
+  <h2 class="section-title">Direction visuelle & éditoriale</h2>
+  <p class="section-subtitle">Une identité visuelle élégante, chaleureuse et ancrée dans le Beaujolais</p>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:20px; color:var(--violine); margin-bottom:8px;">Palette chromatique</h3>
+  <p style="font-size:14px; color:#888; margin-bottom:4px; font-style:italic;">Palette définie par Nelly Thenet — identique sur le site et l'ensemble des supports.</p>
+
+  <div class="palette-grid">
+    <div class="palette-item">
+      <div class="palette-swatch" style="background:#5C3253;"></div>
+      <span class="palette-name">Violine profond</span>
+      <span class="palette-hex">#5C3253</span>
+    </div>
+    <div class="palette-item">
+      <div class="palette-swatch" style="background:#B28CAB;"></div>
+      <span class="palette-name">Mauve poudré</span>
+      <span class="palette-hex">#B28CAB</span>
+    </div>
+    <div class="palette-item">
+      <div class="palette-swatch" style="background:#C5A270;"></div>
+      <span class="palette-name">Doré champagne</span>
+      <span class="palette-hex">#C5A270</span>
+    </div>
+    <div class="palette-item">
+      <div class="palette-swatch" style="background:#FDF9F3; border: 1px solid #e0d9d0;"></div>
+      <span class="palette-name">Ivoire / Crème</span>
+      <span class="palette-hex">#FDF9F3</span>
+    </div>
+  </div>
+
+  <div style="margin-top: 48px;">
+    <h3 style="font-family:'Playfair Display',serif; font-size:20px; color:var(--violine); margin-bottom:24px;">Univers visuel recommandé</h3>
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-icon">🏛️</span>
+        <h3>Compositions en arche</h3>
+        <p>Formes arquées pour encadrer les photos, créer de la profondeur et apporter une touche architecturale raffinée.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌿</span>
+        <h3>Ombres végétales & textures</h3>
+        <p>Jeux d'ombres douces de feuillages sur les fonds clairs pour évoquer la nature et la douceur du Beaujolais.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📐</span>
+        <h3>Images décalées et superposées</h3>
+        <p>Compositions dynamiques inspirées de Bohemian Conciergerie : photos en chevauchement avec du mouvement au scroll.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📸</span>
+        <h3>Photographie éditoriale</h3>
+        <p>Visuels lumineux de logements et de paysages beaujolais, avec une direction artistique chaleureuse et soignée.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">👩</span>
+        <h3>Portrait professionnel de Nelly</h3>
+        <p>Intégré dès la page À propos et sur l'accueil : apporter le visage humain et la proximité de la fondatrice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 09 — ARTICLES BLOG ══════════════════════ -->
+<section id="bp-section-09">
+  <div class="section-badge">09</div>
+  <h2 class="section-title">Articles blog recommandés</h2>
+  <p class="section-subtitle">Sujets prioritaires pour le SEO et la crédibilité éditoriale</p>
+
+  <div class="grid-2">
+    <div class="blog-card">
+      <div class="blog-meta">
+        <span class="badge badge-prioritaire">Prioritaire</span>
+        <span class="blog-cluster">Cluster 1 — Intendance locative</span>
+      </div>
+      <h3>Mettre son logement en location courte durée à Villefranche-sur-Saône : par où commencer ?</h3>
+      <div class="blog-meta">
+        <span class="blog-intention">Intention : informationnelle / locale — propriétaires débutants</span>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-meta">
+        <span class="badge badge-prioritaire">Prioritaire</span>
+        <span class="blog-cluster">Cluster 1 — Intendance locative</span>
+      </div>
+      <h3>Conciergerie Airbnb en Beaujolais : comment bien choisir son prestataire ?</h3>
+      <div class="blog-meta">
+        <span class="blog-intention">Intention : commerciale — propriétaires en comparaison</span>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-meta">
+        <span class="badge badge-prioritaire">Prioritaire</span>
+        <span class="blog-cluster">Cluster 1 — Intendance locative</span>
+      </div>
+      <h3>7 erreurs que font les propriétaires qui se lancent seuls en location courte durée</h3>
+      <div class="blog-meta">
+        <span class="blog-intention">Intention : informationnelle — génération de leads lead magnet</span>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-meta">
+        <span class="badge badge-moyen">Moyen</span>
+        <span class="blog-cluster">Cluster 1 — Intendance locative</span>
+      </div>
+      <h3>Tarification dynamique : comment maximiser ses revenus locatifs en Beaujolais selon la saison ?</h3>
+      <div class="blog-meta">
+        <span class="blog-intention">Intention : informationnelle — propriétaires déjà actifs</span>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-meta">
+        <span class="badge badge-prioritaire">Prioritaire</span>
+        <span class="blog-cluster">Cluster 2 — Territoire & expérience</span>
+      </div>
+      <h3>Que faire en Beaujolais ? Notre guide des incontournables pour les voyageurs</h3>
+      <div class="blog-meta">
+        <span class="blog-intention">Intention : informationnelle — voyageurs et propriétaires</span>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-meta">
+        <span class="badge badge-moyen">Moyen</span>
+        <span class="blog-cluster">Cluster 2 — Territoire & expérience</span>
+      </div>
+      <h3>L'art de l'accueil : pourquoi les petites attentions font toute la différence dans un logement LCD</h3>
+      <div class="blog-meta">
+        <span class="blog-intention">Intention : informationnelle / branding — image et différenciation</span>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-meta">
+        <span class="badge badge-moyen">Moyen</span>
+        <span class="blog-cluster">Cluster 2 — Territoire & expérience</span>
+      </div>
+      <h3>Gîte ou appartement en Beaujolais : comment transformer son bien en logement de charme ?</h3>
+      <div class="blog-meta">
+        <span class="blog-intention">Intention : informationnelle — propriétaires de biens atypiques</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer>
+  <strong>L'Essence des Lieux — Blueprint Stratégique</strong>
+  <p>Préparé par AR Digital · Document confidentiel réservé à Nelly Thenet<br>
+  Toute reproduction ou diffusion est interdite sans autorisation expresse.</p>
+</footer>
+
+<style>
+  .bp-validation-box {
+    position: relative;
+    margin: 40px 0 18px;
+    padding: 26px 28px;
+    background: #ffffff;
+    border: 2px solid #E63329;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: all 0.25s ease;
+  }
+
+  .bp-validation-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: #E63329;
+    transition: background 0.25s ease;
+  }
+
+  .bp-validation-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 5px 10px;
+    background: #E63329;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .bp-validation-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 7px;
+  }
+
+  .bp-validation-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555555;
+    margin-bottom: 20px;
+  }
+
+  .bp-validation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .bp-validation-btn {
+    padding: 13px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .bp-validation-approve {
+    background: #1a1a1a;
+    color: #ffffff;
+    border: 2px solid #1a1a1a;
+  }
+
+  .bp-validation-approve:hover {
+    background: #333333;
+    border-color: #333333;
+    transform: translateY(-1px);
+  }
+
+  .bp-validation-comment {
+    background: #ffffff;
+    color: #1a1a1a;
+    border: 2px solid #d8d8d8;
+  }
+
+  .bp-validation-comment:hover {
+    border-color: #E63329;
+    color: #E63329;
+    background: #fff8f7;
+    transform: translateY(-1px);
+  }
+
+  .bp-comment-area {
+    display: none;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e5e5;
+  }
+
+  .bp-comment-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  .bp-comment-help {
+    margin-bottom: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #666666;
+  }
+
+  .bp-comment-textarea {
+    width: 100%;
+    min-height: 120px;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 2px solid #d8d8d8;
+    border-radius: 8px;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    outline: none;
+  }
+
+  .bp-comment-textarea:focus {
+    border-color: #E63329;
+  }
+
+  .bp-comment-error {
+    display: none;
+    margin-top: 7px;
+    color: #E63329;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .bp-save-comment {
+    margin-top: 12px;
+    background: #1a1a1a;
+    color: #ffffff;
+    border: 2px solid #1a1a1a;
+  }
+
+  .bp-save-comment:hover {
+    background: #333333;
+    border-color: #333333;
+  }
+
+  .bp-validation-result {
+    display: none;
+  }
+
+  .bp-result-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .bp-result-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    border-radius: 50%;
+    background: #198754;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .bp-result-title {
+    color: #146c43;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .bp-result-comment {
+    display: none;
+    margin: 14px 0;
+    padding: 14px 16px;
+    background: #ffffff;
+    border: 1px solid #b7dfc9;
+    border-radius: 8px;
+    color: #333333;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+
+  .bp-edit-choice {
+    margin-top: 8px;
+    padding: 9px 13px;
+    background: transparent;
+    color: #555555;
+    border: 1px solid #b7c9be;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .bp-edit-choice:hover {
+    background: #ffffff;
+    color: #1a1a1a;
+  }
+
+  .bp-validation-box.bp-completed {
+    background: #f2fbf6;
+    border-color: #198754;
+    box-shadow: 0 6px 20px rgba(25, 135, 84, 0.10);
+  }
+
+  .bp-validation-box.bp-completed::before {
+    background: #198754;
+  }
+
+  .bp-validation-box.bp-completed .bp-validation-label {
+    background: #198754;
+  }
+
+  /* VALIDATION FINALE */
+
+  .bp-final-validation {
+    margin: 60px 0 30px;
+    padding: 32px;
+    background: #f7f7f7;
+    border: 2px solid #d8d8d8;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.25s ease;
+  }
+
+  .bp-final-validation.bp-final-ready {
+    background: #f2fbf6;
+    border-color: #198754;
+  }
+
+  .bp-final-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 6px 11px;
+    background: #1a1a1a;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .bp-final-ready .bp-final-label {
+    background: #198754;
+  }
+
+  .bp-final-title {
+    margin: 0 0 8px;
+    color: #1a1a1a;
+    font-size: 26px;
+    line-height: 1.25;
+    font-weight: 800;
+  }
+
+  .bp-final-intro {
+    margin: 0 0 24px;
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .bp-final-progress {
+    margin-bottom: 25px;
+  }
+
+  .bp-final-progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 9px;
+  }
+
+  .bp-final-progress-text {
+    color: #1a1a1a;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .bp-final-progress-count {
+    color: #E63329;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .bp-final-ready .bp-final-progress-count {
+    color: #198754;
+  }
+
+  .bp-final-progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e1e1e1;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .bp-final-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #E63329;
+    border-radius: 20px;
+    transition: width 0.3s ease, background 0.3s ease;
+  }
+
+  .bp-final-ready .bp-final-progress-fill {
+    background: #198754;
+  }
+
+  .bp-final-list {
+    margin: 0 0 26px;
+    padding: 0;
+    list-style: none;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .bp-final-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .bp-final-item:last-child {
+    border-bottom: 0;
+  }
+
+  .bp-final-item-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .bp-final-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    border-radius: 50%;
+    background: #eeeeee;
+    color: #777777;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .bp-final-item.bp-item-completed .bp-final-icon {
+    background: #198754;
+    color: #ffffff;
+  }
+
+  .bp-final-section-name {
+    color: #333333;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .bp-final-status {
+    flex: 0 0 auto;
+    color: #888888;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .bp-final-item.bp-item-completed .bp-final-status {
+    color: #198754;
+  }
+
+  .bp-final-warning {
+    margin-bottom: 22px;
+    padding: 14px 16px;
+    background: #fff3f2;
+    border: 1px solid #f3c1bd;
+    border-radius: 8px;
+    color: #9c2e27;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  .bp-final-success-message {
+    display: none;
+    margin-bottom: 22px;
+    padding: 14px 16px;
+    background: #eaf7ef;
+    border: 1px solid #b7dfc9;
+    border-radius: 8px;
+    color: #146c43;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 700;
+  }
+
+  .bp-final-confirmation {
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    opacity: 0.5;
+    pointer-events: none;
+    transition: all 0.25s ease;
+  }
+
+  .bp-final-confirmation.bp-confirmation-enabled {
+    opacity: 1;
+    pointer-events: auto;
+    border-color: #b7dfc9;
+  }
+
+  .bp-final-checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .bp-final-checkbox {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    margin-top: 2px;
+    accent-color: #198754;
+    cursor: pointer;
+  }
+
+  .bp-final-checkbox-text {
+    color: #333333;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .bp-final-reference-note {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #eeeeee;
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .bp-final-submit {
+    width: 100%;
+    margin-top: 18px;
+    padding: 16px 20px;
+    background: #cccccc;
+    color: #777777;
+    border: 0;
+    border-radius: 9px;
+    cursor: not-allowed;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    transition: all 0.2s ease;
+  }
+
+  .bp-final-submit.bp-submit-enabled {
+    background: #198754;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .bp-final-submit.bp-submit-enabled:hover {
+    background: #146c43;
+    transform: translateY(-1px);
+  }
+
+  .bp-transmission-error {
+    display: none;
+    margin-top: 15px;
+    padding: 14px 16px;
+    background: #fff3f2;
+    border: 1px solid #f3c1bd;
+    border-radius: 8px;
+    color: #9c2e27;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  .bp-transmission-success {
+    display: none;
+    padding: 26px;
+    background: #eaf7ef;
+    border: 2px solid #198754;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .bp-transmission-success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 14px;
+    background: #198754;
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 25px;
+    font-weight: 800;
+  }
+
+  .bp-transmission-success-title {
+    margin-bottom: 8px;
+    color: #146c43;
+    font-size: 21px;
+    font-weight: 800;
+  }
+
+  .bp-transmission-success-text {
+    color: #365c47;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 600px) {
+    .bp-validation-box {
+      padding: 22px 20px;
+    }
+
+    .bp-validation-actions {
+      flex-direction: column;
+    }
+
+    .bp-validation-btn {
+      width: 100%;
+    }
+
+    .bp-final-validation {
+      padding: 24px 18px;
+    }
+
+    .bp-final-title {
+      font-size: 22px;
+    }
+
+    .bp-final-item {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bp-final-status {
+      padding-left: 34px;
+      text-align: left;
+    }
+  }
+</style>
+
+<div id="bp-validation-template" style="display:none;">
+  <div class="bp-validation-box">
+
+    <div class="bp-validation-pending">
+
+      <div class="bp-validation-label">
+        Action requise
+      </div>
+
+      <div class="bp-validation-title">
+        Validez cette section
+      </div>
+
+      <div class="bp-validation-text">
+        Vérifiez attentivement les informations ci-dessus avant de poursuivre.
+        Validez cette section si elle vous convient, ou indiquez les modifications
+        que vous souhaitez apporter.
+      </div>
+
+      <div class="bp-validation-actions">
+
+        <button
+          type="button"
+          class="bp-validation-btn bp-validation-approve"
+        >
+          ✓ Je valide cette section
+        </button>
+
+        <button
+          type="button"
+          class="bp-validation-btn bp-validation-comment"
+        >
+          ✏️ J'ai une modification ou un commentaire
+        </button>
+
+      </div>
+
+      <div class="bp-comment-area">
+
+        <label class="bp-comment-label">
+          Votre demande de modification
+        </label>
+
+        <div class="bp-comment-help">
+          Décrivez précisément ce que vous souhaitez modifier, ajouter ou supprimer
+          dans cette section.
+        </div>
+
+        <textarea
+          class="bp-comment-textarea"
+          placeholder="Écrivez votre commentaire ou votre demande de modification ici..."
+        ></textarea>
+
+        <div class="bp-comment-error">
+          Merci d'indiquer votre demande avant de l'enregistrer.
+        </div>
+
+        <button
+          type="button"
+          class="bp-validation-btn bp-save-comment"
+        >
+          ✓ Enregistrer ma modification
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="bp-validation-result">
+
+      <div class="bp-validation-label">
+        Section complétée
+      </div>
+
+      <div class="bp-result-header">
+
+        <div class="bp-result-check">
+          ✓
+        </div>
+
+        <div class="bp-result-title">
+          Section validée
+        </div>
+
+      </div>
+
+      <div class="bp-result-comment"></div>
+
+      <button
+        type="button"
+        class="bp-edit-choice"
+      >
+        Modifier mon choix
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+
+<div id="bp-final-validation-template" style="display:none;">
+
+  <div class="bp-final-validation">
+
+    <div class="bp-final-content">
+
+      <div class="bp-final-label">
+        Validation finale
+      </div>
+
+      <h2 class="bp-final-title">
+        Validez définitivement votre retour
+      </h2>
+
+      <p class="bp-final-intro">
+        Avant de transmettre votre Blueprint à notre équipe, vous devez avoir
+        validé ou commenté chacune des 9 sections ci-dessus.
+      </p>
+
+      <div class="bp-final-progress">
+
+        <div class="bp-final-progress-top">
+
+          <div class="bp-final-progress-text">
+            Progression de votre validation
+          </div>
+
+          <div class="bp-final-progress-count">
+            0 / 9
+          </div>
+
+        </div>
+
+        <div class="bp-final-progress-bar">
+          <div class="bp-final-progress-fill"></div>
+        </div>
+
+      </div>
+
+
+      <ul class="bp-final-list">
+
+        <li class="bp-final-item" data-summary-section="bp-section-01">
+          <div class="bp-final-item-left">
+            <span class="bp-final-icon">○</span>
+            <span class="bp-final-section-name">Positionnement</span>
+          </div>
+          <span class="bp-final-status">À valider</span>
+        </li>
+
+        <li class="bp-final-item" data-summary-section="bp-section-02">
+          <div class="bp-final-item-left">
+            <span class="bp-final-icon">○</span>
+            <span class="bp-final-section-name">Client cible</span>
+          </div>
+          <span class="bp-final-status">À valider</span>
+        </li>
+
+        <li class="bp-final-item" data-summary-section="bp-section-03">
+          <div class="bp-final-item-left">
+            <span class="bp-final-icon">○</span>
+            <span class="bp-final-section-name">Objectifs du site</span>
+          </div>
+          <span class="bp-final-status">À valider</span>
+        </li>
+
+        <li class="bp-final-item" data-summary-section="bp-section-04">
+          <div class="bp-final-item-left">
+            <span class="bp-final-icon">○</span>
+            <span class="bp-final-section-name">Arborescence</span>
+          </div>
+          <span class="bp-final-status">À valider</span>
+        </li>
+
+        <li class="bp-final-item" data-summary-section="bp-section-05">
+          <div class="bp-final-item-left">
+            <span class="bp-final-icon">○</span>
+            <span class="bp-final-section-name">Cocon sémantique</span>
+          </div>
+          <span class="bp-final-status">À valider</span>
+        </li>
+
+        <li class="bp-final-item" data-summary-section="bp-section-06">
+          <div class="bp-final-item-left">
+            <span class="bp-final-icon">○</span>
+            <span class="bp-final-section-name">Tunnel de conversion</span>
+          </div>
+          <span class="bp-final-status">À valider</span>
+        </li>
+
+        <li class="bp-final-item" data-summary-section="bp-section-07">
+          <div class="bp-final-item-left">
+            <span class="bp-final-icon">○</span>
+            <span class="bp-final-section-name">Leviers de croissance</span>
+          </div>
+          <span class="bp-final-status">À valider</span>
+        </li>
+
+        <li class="bp-final-item" data-summary-section="bp-section-08">
+          <div class="bp-final-item-left">
+            <span class="bp-final-icon">○</span>
+            <span class="bp-final-section-name">Direction visuelle</span>
+          </div>
+          <span class="bp-final-status">À valider</span>
+        </li>
+
+        <li class="bp-final-item" data-summary-section="bp-section-09">
+          <div class="bp-final-item-left">
+            <span class="bp-final-icon">○</span>
+            <span class="bp-final-section-name">Articles de blog</span>
+          </div>
+          <span class="bp-final-status">À valider</span>
+        </li>
+
+      </ul>
+
+
+      <div class="bp-final-warning">
+        Il reste 9 sections à valider avant de pouvoir transmettre votre retour.
+      </div>
+
+      <div class="bp-final-success-message">
+        ✓ Toutes les sections ont été complétées. Vous pouvez maintenant confirmer
+        et transmettre votre retour.
+      </div>
+
+
+      <div class="bp-final-confirmation">
+
+        <label class="bp-final-checkbox-row">
+
+          <input
+            type="checkbox"
+            class="bp-final-checkbox"
+            disabled
+          >
+
+          <span class="bp-final-checkbox-text">
+            Je confirme avoir relu l'intégralité du Blueprint ainsi que mes
+            éventuels commentaires et demandes de modification. Je confirme que
+            le Blueprint et les retours formulés ci-dessus constituent les
+            instructions de référence à prendre en compte pour la conception
+            de mon site.
+          </span>
+
+        </label>
+
+        <div class="bp-final-reference-note">
+          La conception de votre site sera réalisée sur la base du Blueprint
+          et des demandes de modification que vous validez ici. Toute demande
+          majeure formulée après cette validation et nécessitant de revenir sur
+          un travail déjà réalisé pourra entraîner une facturation complémentaire.
+        </div>
+
+        <button
+          type="button"
+          class="bp-final-submit"
+          disabled
+        >
+          VALIDER ET TRANSMETTRE MON RETOUR
+        </button>
+
+        <div class="bp-transmission-error">
+          Une erreur est survenue pendant la transmission de votre retour.
+          Merci de réessayer dans quelques instants.
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="bp-transmission-success">
+
+      <div class="bp-transmission-success-icon">
+        ✓
+      </div>
+
+      <div class="bp-transmission-success-title">
+        Votre retour a bien été transmis !
+      </div>
+
+      <div class="bp-transmission-success-text">
+        Merci pour votre validation. Votre Blueprint ainsi que l'ensemble de
+        vos commentaires et demandes de modification ont bien été transmis à
+        notre équipe.
+        <br><br>
+        Nous allons maintenant préparer votre cahier des charges et reviendrons
+        rapidement vers vous pour la suite de votre projet.
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const BLUEPRINT_ID = "6b2d021bf0f4107d56e40075";
+
+  const CLIENT_EMAIL =
+    "thenetnelly1986@hotmail.com";
+
+  const WEBHOOK_URL =
+    "https://hook.eu2.make.com/pm0msu9nua1val6ysvda71aqniu0h8fa";
+
+  const sections =
+    document.querySelectorAll('[id^="bp-section-"]');
+
+  const template =
+    document.querySelector("#bp-validation-template");
+
+  const finalTemplate =
+    document.querySelector("#bp-final-validation-template");
+
+  const blueprintResponses = {};
+
+  const sectionNames = {
+    "bp-section-01": "Positionnement",
+    "bp-section-02": "Client cible",
+    "bp-section-03": "Objectifs du site",
+    "bp-section-04": "Arborescence",
+    "bp-section-05": "Cocon sémantique",
+    "bp-section-06": "Tunnel de conversion",
+    "bp-section-07": "Leviers de croissance",
+    "bp-section-08": "Direction visuelle",
+    "bp-section-09": "Articles de blog"
+  };
+
+
+  if (!template || !finalTemplate) {
+    console.log("Template de validation introuvable");
+    return;
+  }
+
+
+  const finalValidation =
+    finalTemplate.firstElementChild.cloneNode(true);
+
+  document.body.appendChild(finalValidation);
+
+
+  const finalContent =
+    finalValidation.querySelector(".bp-final-content");
+
+  const transmissionSuccess =
+    finalValidation.querySelector(".bp-transmission-success");
+
+  const transmissionError =
+    finalValidation.querySelector(".bp-transmission-error");
+
+  const progressCount =
+    finalValidation.querySelector(".bp-final-progress-count");
+
+  const progressFill =
+    finalValidation.querySelector(".bp-final-progress-fill");
+
+  const finalWarning =
+    finalValidation.querySelector(".bp-final-warning");
+
+  const finalSuccessMessage =
+    finalValidation.querySelector(".bp-final-success-message");
+
+  const finalConfirmation =
+    finalValidation.querySelector(".bp-final-confirmation");
+
+  const finalCheckbox =
+    finalValidation.querySelector(".bp-final-checkbox");
+
+  const finalSubmit =
+    finalValidation.querySelector(".bp-final-submit");
+
+
+  function updateFinalValidation() {
+
+    let completedCount = 0;
+
+    Object.keys(sectionNames).forEach(function (sectionId) {
+
+      const summaryItem =
+        finalValidation.querySelector(
+          '[data-summary-section="' + sectionId + '"]'
+        );
+
+      if (!summaryItem) {
+        return;
+      }
+
+      const icon =
+        summaryItem.querySelector(".bp-final-icon");
+
+      const status =
+        summaryItem.querySelector(".bp-final-status");
+
+      const response =
+        blueprintResponses[sectionId];
+
+
+      if (response) {
+
+        completedCount++;
+
+        summaryItem.classList.add("bp-item-completed");
+
+        icon.textContent = "✓";
+
+        if (response.status === "comment") {
+          status.textContent = "Modification enregistrée";
+        } else {
+          status.textContent = "Validé";
+        }
+
+      } else {
+
+        summaryItem.classList.remove("bp-item-completed");
+
+        icon.textContent = "○";
+        status.textContent = "À valider";
+
+      }
+
+    });
+
+
+    progressCount.textContent =
+      completedCount + " / 9";
+
+    progressFill.style.width =
+      ((completedCount / 9) * 100) + "%";
+
+
+    if (completedCount === 9) {
+
+      finalValidation.classList.add("bp-final-ready");
+
+      finalWarning.style.display = "none";
+      finalSuccessMessage.style.display = "block";
+
+      finalConfirmation.classList.add(
+        "bp-confirmation-enabled"
+      );
+
+      finalCheckbox.disabled = false;
+
+    } else {
+
+      finalValidation.classList.remove("bp-final-ready");
+
+      finalSuccessMessage.style.display = "none";
+      finalWarning.style.display = "block";
+
+      const remaining = 9 - completedCount;
+
+      if (remaining === 1) {
+        finalWarning.textContent =
+          "Il reste 1 section à valider avant de pouvoir transmettre votre retour.";
+      } else {
+        finalWarning.textContent =
+          "Il reste " +
+          remaining +
+          " sections à valider avant de pouvoir transmettre votre retour.";
+      }
+
+      finalConfirmation.classList.remove(
+        "bp-confirmation-enabled"
+      );
+
+      finalCheckbox.checked = false;
+      finalCheckbox.disabled = true;
+
+      finalSubmit.disabled = true;
+      finalSubmit.classList.remove("bp-submit-enabled");
+
+    }
+
+  }
+
+
+  finalCheckbox.addEventListener("change", function () {
+
+    if (
+      Object.keys(blueprintResponses).length === 9 &&
+      finalCheckbox.checked
+    ) {
+
+      finalSubmit.disabled = false;
+      finalSubmit.classList.add("bp-submit-enabled");
+
+    } else {
+
+      finalSubmit.disabled = true;
+      finalSubmit.classList.remove("bp-submit-enabled");
+
+    }
+
+  });
+
+
+  finalSubmit.addEventListener("click", async function () {
+
+    if (
+      finalSubmit.disabled ||
+      Object.keys(blueprintResponses).length !== 9 ||
+      !finalCheckbox.checked
+    ) {
+      return;
+    }
+
+
+    transmissionError.style.display = "none";
+
+    finalSubmit.disabled = true;
+    finalSubmit.classList.remove("bp-submit-enabled");
+    finalSubmit.textContent = "TRANSMISSION EN COURS...";
+
+
+    /*
+      PAYLOAD PLAT POUR MAKE
+
+      Une validation = un seul bundle.
+      Plus besoin d'Iterator dans Make.
+    */
+
+    const payload = {
+
+      event_type: "final_validation",
+
+      blueprint_id: BLUEPRINT_ID,
+      email_client: CLIENT_EMAIL,
+
+      section_01_status:
+        blueprintResponses["bp-section-01"].status,
+
+      section_01_comment:
+        blueprintResponses["bp-section-01"].comment,
+
+      section_02_status:
+        blueprintResponses["bp-section-02"].status,
+
+      section_02_comment:
+        blueprintResponses["bp-section-02"].comment,
+
+      section_03_status:
+        blueprintResponses["bp-section-03"].status,
+
+      section_03_comment:
+        blueprintResponses["bp-section-03"].comment,
+
+      section_04_status:
+        blueprintResponses["bp-section-04"].status,
+
+      section_04_comment:
+        blueprintResponses["bp-section-04"].comment,
+
+      section_05_status:
+        blueprintResponses["bp-section-05"].status,
+
+      section_05_comment:
+        blueprintResponses["bp-section-05"].comment,
+
+      section_06_status:
+        blueprintResponses["bp-section-06"].status,
+
+      section_06_comment:
+        blueprintResponses["bp-section-06"].comment,
+
+      section_07_status:
+        blueprintResponses["bp-section-07"].status,
+
+      section_07_comment:
+        blueprintResponses["bp-section-07"].comment,
+
+      section_08_status:
+        blueprintResponses["bp-section-08"].status,
+
+      section_08_comment:
+        blueprintResponses["bp-section-08"].comment,
+
+      section_09_status:
+        blueprintResponses["bp-section-09"].status,
+
+      section_09_comment:
+        blueprintResponses["bp-section-09"].comment
+
+    };
+
+
+    console.log(
+      "Transmission du Blueprint :",
+      payload
+    );
+
+
+    try {
+
+      const response = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+
+      if (!response.ok) {
+        throw new Error(
+          "Erreur HTTP : " + response.status
+        );
+      }
+
+
+      finalContent.style.display = "none";
+      transmissionSuccess.style.display = "block";
+
+      finalValidation.classList.add("bp-final-ready");
+
+      window.scrollTo({
+        top:
+          finalValidation.getBoundingClientRect().top +
+          window.pageYOffset -
+          30,
+        behavior: "smooth"
+      });
+
+
+    } catch (error) {
+
+      console.error(
+        "Erreur transmission Blueprint :",
+        error
+      );
+
+      transmissionError.style.display = "block";
+
+      finalSubmit.disabled = false;
+      finalSubmit.classList.add("bp-submit-enabled");
+      finalSubmit.textContent =
+        "RÉESSAYER LA TRANSMISSION";
+
+    }
+
+  });
+
+
+  sections.forEach(function (section) {
+
+    const validationBox =
+      template.firstElementChild.cloneNode(true);
+
+    const sectionId =
+      section.id;
+
+    validationBox.setAttribute(
+      "data-section-id",
+      sectionId
+    );
+
+    section.appendChild(validationBox);
+
+
+    const pendingArea =
+      validationBox.querySelector(".bp-validation-pending");
+
+    const resultArea =
+      validationBox.querySelector(".bp-validation-result");
+
+    const approveButton =
+      validationBox.querySelector(".bp-validation-approve");
+
+    const commentButton =
+      validationBox.querySelector(".bp-validation-comment");
+
+    const commentArea =
+      validationBox.querySelector(".bp-comment-area");
+
+    const textarea =
+      validationBox.querySelector(".bp-comment-textarea");
+
+    const commentError =
+      validationBox.querySelector(".bp-comment-error");
+
+    const saveCommentButton =
+      validationBox.querySelector(".bp-save-comment");
+
+    const resultTitle =
+      validationBox.querySelector(".bp-result-title");
+
+    const resultComment =
+      validationBox.querySelector(".bp-result-comment");
+
+    const editButton =
+      validationBox.querySelector(".bp-edit-choice");
+
+
+    approveButton.addEventListener("click", function () {
+
+      blueprintResponses[sectionId] = {
+        section_id: sectionId,
+        section_name: sectionNames[sectionId] || sectionId,
+        status: "validated",
+        comment: ""
+      };
+
+      validationBox.classList.add("bp-completed");
+
+      pendingArea.style.display = "none";
+      resultArea.style.display = "block";
+
+      resultTitle.textContent = "Section validée";
+
+      resultComment.textContent = "";
+      resultComment.style.display = "none";
+
+      updateFinalValidation();
+
+    });
+
+
+    commentButton.addEventListener("click", function () {
+
+      commentArea.style.display = "block";
+      commentError.style.display = "none";
+      textarea.focus();
+
+    });
+
+
+    saveCommentButton.addEventListener("click", function () {
+
+      const comment = textarea.value.trim();
+
+      if (comment === "") {
+
+        commentError.style.display = "block";
+        textarea.focus();
+        return;
+
+      }
+
+      commentError.style.display = "none";
+
+      blueprintResponses[sectionId] = {
+        section_id: sectionId,
+        section_name: sectionNames[sectionId] || sectionId,
+        status: "comment",
+        comment: comment
+      };
+
+      validationBox.classList.add("bp-completed");
+
+      pendingArea.style.display = "none";
+      resultArea.style.display = "block";
+
+      resultTitle.textContent =
+        "Modification enregistrée";
+
+      resultComment.textContent = comment;
+      resultComment.style.display = "block";
+
+      updateFinalValidation();
+
+    });
+
+
+    editButton.addEventListener("click", function () {
+
+      const previousResponse =
+        blueprintResponses[sectionId];
+
+      validationBox.classList.remove("bp-completed");
+
+      resultArea.style.display = "none";
+      pendingArea.style.display = "block";
+
+      commentError.style.display = "none";
+
+
+      if (
+        previousResponse &&
+        previousResponse.status === "comment"
+      ) {
+
+        textarea.value =
+          previousResponse.comment || "";
+
+        commentArea.style.display = "block";
+
+      } else {
+
+        textarea.value = "";
+        commentArea.style.display = "none";
+
+      }
+
+
+      delete blueprintResponses[sectionId];
+
+      updateFinalValidation();
+
+    });
+
+  });
+
+
+  updateFinalValidation();
+
+});
+</script>
+
+</body>
+</html>
